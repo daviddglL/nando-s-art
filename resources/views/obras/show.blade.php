@@ -38,14 +38,14 @@
 @endpush
 
 @section('content')
-<article class="contenedor pt-8 pb-20 lg:pb-28">
+<article class="contenedor pt-5 pb-20 lg:pb-28">
     <nav aria-label="Migas de pan" class="text-tinta-suave">
-        <a href="{{ route('galeria') }}" class="hover:text-tinta">Galería</a>
+        <a href="{{ route('galeria') }}" class="inline-block py-2.5 hover:text-tinta">Galería</a>
         <span class="mx-2" aria-hidden="true">/</span>
-        <a href="{{ route('galeria', ['estilo' => $obra->style->value]) }}" class="hover:text-tinta">{{ $obra->style->label() }}</a>
+        <a href="{{ route('galeria', ['estilo' => $obra->style->value]) }}" class="inline-block py-2.5 hover:text-tinta">{{ $obra->style->label() }}</a>
     </nav>
 
-    <div class="mt-8 grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] gap-10 lg:gap-16 items-start">
+    <div class="mt-5 grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] gap-10 lg:gap-16 items-start">
         <div class="lg:sticky lg:top-28">
             {{-- Al pulsar la imagen se abre a pantalla completa (resources/js/lightbox.js) --}}
             <button type="button" data-lightbox-abrir="visor-obra" data-lightbox-indice="0" class="group block w-full cursor-zoom-in bg-papel-oscuro sm:p-8 lg:p-12" aria-label="Ampliar la imagen de {{ $obra->name }}">

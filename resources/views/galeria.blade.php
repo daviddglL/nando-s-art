@@ -28,7 +28,7 @@
         <!-- Tema y búsqueda: sin JavaScript, el formulario recarga la página con los filtros en la URL -->
         <form method="GET" action="{{ route('galeria') }}" class="mt-5 flex flex-wrap items-end gap-3" role="search">
             <input type="hidden" name="estilo" value="{{ $estilo?->value }}">
-            <div>
+            <div class="w-full sm:w-auto">
                 <label for="filtro-categoria" class="etiqueta">Tema</label>
                 <select id="filtro-categoria" name="categoria" class="campo pr-10">
                     <option value="">Todos</option>
@@ -60,7 +60,7 @@
             <span aria-hidden="true">→</span>
         </button>
         </div>
-        <p class="mt-5 px-5 text-center text-sm text-tinta-suave">Usa las flechas del teclado o desliza el dedo para pasar de obra.</p>
+        <p class="mt-5 px-5 text-center text-sm text-tinta-suave"><span class="pointer-coarse:hidden">Usa las flechas del teclado para pasar de obra.</span><span class="hidden pointer-coarse:inline">Desliza el dedo para pasar de obra.</span></p>
     </div>
 </section>
 @endsection

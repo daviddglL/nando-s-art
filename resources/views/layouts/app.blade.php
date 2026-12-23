@@ -38,7 +38,7 @@
 
     <header class="sticky top-0 z-40 bg-noche text-white">
         <nav class="contenedor flex flex-wrap items-center justify-between gap-y-3 py-3" aria-label="Principal">
-            <a href="{{ route('landing') }}" class="group flex items-baseline gap-2" aria-label="Nando's Art, inicio">
+            <a href="{{ route('landing') }}" class="group flex items-center min-h-11" aria-label="Nando's Art, inicio">
                 <span class="font-display text-2xl font-extrabold tracking-tight [font-stretch:112%] group-hover:text-acento-claro transition">Nando's Art</span>
             </a>
 

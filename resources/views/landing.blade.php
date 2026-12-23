@@ -22,17 +22,17 @@
 @section('content')
 {{-- Portada: el retrato del turbante, a sangre, se funde con el negro de la página --}}
 <section class="relative bg-noche text-white overflow-hidden">
-    <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] relative h-[62svh] lg:h-auto">
+    <div class="md:absolute md:inset-y-0 md:right-0 md:w-[56%] relative h-[62svh] md:h-auto">
         <img src="{{ asset('images/portada-retrato.webp') }}"
              srcset="{{ asset('images/portada-retrato-640.webp') }} 640w, {{ asset('images/portada-retrato.webp') }} 1175w"
-             sizes="(min-width: 1024px) 56vw, 100vw" width="1175" height="1545" fetchpriority="high"
+             sizes="(min-width: 768px) 56vw, 100vw" width="1175" height="1545" fetchpriority="high"
              alt="Retrato en acuarela de un hombre mayor de barba blanca con un turbante rojo y naranja, sobre fondo negro"
              class="w-full h-full object-cover object-[50%_18%]">
-        <div class="absolute inset-0 bg-linear-to-t from-noche via-transparent via-35% to-transparent lg:bg-linear-to-r lg:from-noche lg:via-noche/0 lg:via-40% lg:to-transparent" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-linear-to-t from-noche via-transparent via-35% to-transparent md:bg-linear-to-r md:from-noche md:via-noche/0 md:via-40% md:to-transparent" aria-hidden="true"></div>
     </div>
-    <div class="contenedor relative -mt-24 pb-14 lg:mt-0 lg:py-20 lg:min-h-[min(calc(100svh-4.5rem),52rem)] lg:flex lg:flex-col lg:justify-end">
+    <div class="contenedor relative -mt-24 pb-14 md:mt-0 md:py-14 lg:py-20 md:min-h-[min(calc(100svh-4.5rem),52rem)] md:flex md:flex-col md:justify-end">
         <h1 class="font-display font-extrabold text-[clamp(3.25rem,10.5vw,10rem)] leading-[0.84] tracking-[-0.045em]">Fernando<br>Delgado</h1>
-        <p class="mt-7 max-w-md text-lg lg:text-xl leading-relaxed text-white/85">Retratos, paisajes y encargos en acuarela, óleo y rotulador. También clases y talleres en San Pedro Alcántara.</p>
+        <p class="mt-7 max-w-md md:max-w-xs lg:max-w-md text-lg lg:text-xl leading-relaxed text-white/85">Retratos, paisajes y encargos en acuarela, óleo y rotulador. También clases y talleres en San Pedro Alcántara.</p>
         <div class="mt-8 flex flex-wrap gap-3">
             <a href="{{ route('galeria') }}" class="btn btn-acento">Ver la galería</a>
             <a href="{{ route('paginas.contacto') }}" class="btn btn-secundario hover:border-white hover:bg-white hover:text-tinta">Pedir un encargo</a>
