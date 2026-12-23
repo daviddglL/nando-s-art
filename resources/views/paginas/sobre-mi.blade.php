@@ -26,7 +26,7 @@
         <figure class="md:order-last max-w-md">
             <div>
                 <img src="{{ $pagina->fotoUrl() ?? asset('images/nandofoto-352.webp') }}" alt="Fernando Delgado, el artista"
-                     width="352" height="352" class="w-full aspect-square object-cover">
+                     width="352" height="352" class="w-full aspect-square object-cover rounded-3xl sm:rounded-[2rem]">
             </div>
             <figcaption class="mt-3 text-tinta-suave">Fernando Delgado</figcaption>
         </figure>

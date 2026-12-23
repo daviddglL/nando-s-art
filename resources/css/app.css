@@ -6,7 +6,8 @@
 
 /*
   Sistema de diseño «Tinta y papel»: los colores salen de los cuadros de Nando.
-  Negro de aguada, el bermellón del turbante, el gris azulado del lago y papel blanco. Sin sombras ni esquinas redondas.
+  Negro de aguada, el bermellón del turbante, el gris azulado del lago y papel blanco. Sin sombras.
+  Los bloques son tarjetas muy redondeadas (.tarjeta); los cuadros de la galería y la ficha se ven enteros, sin redondear.
   Una sola familia, Archivo: ancha y con peso en los títulos, normal en el texto. Va en el CSS compilado (CSP).
 */
 @theme {
@@ -130,7 +131,7 @@
 
     /* Botones */
     .btn {
-        @apply inline-flex min-h-12 items-center justify-center gap-2 px-6 py-3 text-base font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-40;
+        @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-40;
     }
 
     .btn-primario {
@@ -155,11 +156,16 @@
     }
 
     .campo {
-        @apply block min-h-[3.25rem] w-full border-0 border-b-2 border-tinta bg-papel-oscuro px-4 py-3 text-base text-tinta transition placeholder:text-tinta-tenue focus:border-acento focus:outline-none focus-visible:ring-2 focus-visible:ring-acento;
+        @apply block min-h-[3.25rem] w-full rounded-2xl border-2 border-transparent bg-papel-oscuro px-4 py-3 text-base text-tinta transition placeholder:text-tinta-tenue focus:border-acento focus:outline-none focus-visible:ring-2 focus-visible:ring-acento;
     }
 
     .error-campo {
         @apply mt-1.5 text-sm text-red-700;
+    }
+
+    /* Bloque grande de color, separado de los bordes de la pantalla */
+    .tarjeta {
+        @apply mx-3 overflow-hidden rounded-[1.75rem] sm:mx-5 sm:rounded-[2.5rem] lg:mx-8 2xl:mx-auto 2xl:max-w-[92rem];
     }
 
     /* Estado de una obra y avisos */
@@ -176,7 +182,7 @@
     }
 
     .aviso {
-        @apply border-l-0 px-5 py-4 text-base font-medium;
+        @apply rounded-2xl px-5 py-4 text-base font-medium;
     }
 
     .aviso-ok {

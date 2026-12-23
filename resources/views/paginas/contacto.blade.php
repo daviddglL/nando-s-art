@@ -30,7 +30,7 @@
                 </dl>
             @endif
 
-            <div class="mt-10 bg-lago p-7">
+            <div class="mt-10 rounded-3xl bg-lago p-7">
                 <h2 class="font-display font-bold text-2xl leading-tight">¿Tienes una idea para un encargo?</h2>
                 <p class="mt-3">Cuéntamela en el formulario: medidas, técnica y qué te imaginas. Te respondo por email con un presupuesto y, si tienes una foto de referencia, te diré cómo mandármela.</p>
             </div>

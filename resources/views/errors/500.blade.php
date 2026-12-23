@@ -9,7 +9,7 @@
         body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
                font-family: system-ui, sans-serif; color: #fff; background: #15171a; padding: 1rem; }
         p.codigo { font-size: 4rem; font-weight: 800; color: #ff8a6b; margin: 0; }
-        a { display: inline-block; margin-top: 1.5rem; background: #c8371a; color: #fff; padding: .75rem 1.5rem; text-decoration: none; font-weight: 700; }
+        a { display: inline-block; margin-top: 1.5rem; background: #c8371a; color: #fff; padding: .75rem 1.5rem; border-radius: 999px; text-decoration: none; font-weight: 700; }
     </style>
 </head>
 <body>

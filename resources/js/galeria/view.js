@@ -35,8 +35,8 @@ export function crearTarjeta({ obra, posicion }) {
     tarjeta.dataset.posicion = String(posicion);
     if (!central) tarjeta.setAttribute('aria-hidden', 'true');
 
-    // La obra entera, sin recortar
-    const marco = crearElemento('div', '');
+    // La obra entera, sin recortar, sobre un paspartú gris
+    const marco = crearElemento('div', 'rounded-3xl sm:rounded-[2rem] bg-papel-oscuro p-4 sm:p-8');
     const imagen = document.createElement('img');
     imagen.src = obra.imagen_url;
     // Con miniaturas WebP el navegador elige la más pequeña que llene la tarjeta (como mucho 736 px de ancho)
@@ -46,7 +46,7 @@ export function crearTarjeta({ obra, posicion }) {
     }
     imagen.alt = obra.name;
     imagen.loading = 'lazy';
-    imagen.className = 'w-full aspect-[4/3] object-contain object-bottom';
+    imagen.className = 'w-full aspect-[4/3] object-contain';
     marco.append(imagen);
 
     // Cartela: título, técnica y tema, medidas y precio (o «Vendida»)

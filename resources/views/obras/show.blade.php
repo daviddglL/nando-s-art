@@ -48,7 +48,7 @@
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] gap-10 lg:gap-16 items-start">
         <div class="lg:sticky lg:top-28">
             {{-- Al pulsar la imagen se abre a pantalla completa (resources/js/lightbox.js) --}}
-            <button type="button" data-lightbox-abrir="visor-obra" data-lightbox-indice="0" class="group block w-full cursor-zoom-in bg-papel-oscuro sm:p-8 lg:p-12" aria-label="Ampliar la imagen de {{ $obra->name }}">
+            <button type="button" data-lightbox-abrir="visor-obra" data-lightbox-indice="0" class="group block w-full cursor-zoom-in bg-papel-oscuro rounded-3xl sm:rounded-[2rem] p-4 sm:p-8 lg:p-12" aria-label="Ampliar la imagen de {{ $obra->name }}">
                 <img src="{{ $obra->imagenUrl() }}" @if ($obra->srcset()) srcset="{{ $obra->srcset() }}" sizes="(min-width: 1024px) 55vw, 92vw" @endif
                      alt="{{ $obra->name }}" class="w-full max-h-[78vh] object-contain">
             </button>
@@ -59,7 +59,7 @@
                     @foreach ($imagenes as $imagen)
                         <li>
                             <button type="button" data-lightbox-abrir="visor-obra" data-lightbox-indice="{{ $loop->index }}" class="block w-full cursor-zoom-in" aria-label="Ver la imagen {{ $loop->iteration }} de {{ $imagenes->count() }}">
-                                <img src="{{ $imagen->miniaturaUrl() }}" alt="" loading="lazy" class="w-full aspect-square object-cover ring-1 ring-linea hover:ring-2 hover:ring-acento transition">
+                                <img src="{{ $imagen->miniaturaUrl() }}" alt="" loading="lazy" class="w-full aspect-square rounded-xl object-cover ring-1 ring-linea hover:ring-2 hover:ring-acento transition">
                             </button>
                         </li>
                     @endforeach
@@ -115,7 +115,7 @@
                 @foreach ($relacionadas as $otra)
                     <li>
                         <a href="{{ route('obras.show', $otra->slug) }}" class="group block">
-                            <div class="overflow-hidden bg-papel-oscuro">
+                            <div class="overflow-hidden rounded-2xl bg-papel-oscuro">
                                 <img src="{{ $otra->imagenUrl() }}" @if ($otra->srcset()) srcset="{{ $otra->srcset() }}" sizes="(min-width: 768px) 25vw, 50vw" @endif alt="{{ $otra->name }}" loading="lazy" class="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-[1.03]">
                             </div>
                             <span class="block mt-3 font-display font-bold text-lg leading-tight group-hover:text-acento transition">{{ $otra->name }}</span>

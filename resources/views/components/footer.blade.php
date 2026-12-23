@@ -2,7 +2,7 @@
     // Los datos de contacto salen de resources/contenido/paginas.php
     $contacto = \App\Galeria\Pagina::leer(\App\Galeria\Pagina::CONTACTO);
 @endphp
-<footer class="bg-noche text-white/75">
+<footer class="bg-noche text-white/75 rounded-t-[1.75rem] sm:rounded-t-[2.5rem]">
     <div class="contenedor py-16 lg:py-24 grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
             <p class="font-display text-4xl md:text-6xl font-extrabold leading-none tracking-tight text-white [font-stretch:112%]">Encarga tu cuadro</p>
