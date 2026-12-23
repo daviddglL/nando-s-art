@@ -9,7 +9,7 @@
 | Cada uno sale como una diapositiva del carrusel, en este orden.
 | Para quitar uno, se borra su bloque; para añadir otro, se copia uno y se cambian los datos.
 |
-| - etiqueta: texto corto encima del título (fecha, «Todo el año»…) o null
+| - etiqueta: texto corto encima del título (fecha, «Cada semana»…) o null
 | - imagen: fichero dentro de public/images/talleres/ (cuadrado, unos 640 px, mejor .webp)
 | - alt: qué se ve en la foto, para quien no puede verla
 | - enlace: la publicación de Instagram (o null para que no salga el enlace)
@@ -34,11 +34,11 @@ return [
         'enlace' => 'https://www.instagram.com/p/DgF-RtKEWaG/',
     ],
     [
-        'etiqueta' => 'Todo el año',
+        'etiqueta' => 'Cada semana',
         'titulo' => 'Clases semanales de pintura y dibujo',
         'texto' => 'Para aprender o mejorar en pintura y dibujo, sea cual sea tu nivel. Cuando el tiempo acompaña pintamos del natural al atardecer. También en inglés.',
         'imagen' => 'clases.webp',
-        'alt' => 'Terraza del estudio al atardecer, con la puerta abierta al taller lleno de caballetes',
+        'alt' => 'Terraza del estudio al atardecer, con la puerta del estudio abierta y las luces encendidas',
         'enlace' => 'https://www.instagram.com/p/DgcGx-VES5D/',
     ],
     [
@@ -52,7 +52,7 @@ return [
     [
         'etiqueta' => 'Inspiración',
         'titulo' => 'Pintar sobre objetos',
-        'texto' => 'Si tiene una superficie, se puede pintar: una guitarra, una chaqueta, unas zapatillas… Un objeto cotidiano convertido en una pieza única.',
+        'texto' => 'Si tiene una superficie, se puede pintar: una guitarra, una chaqueta vaquera… Un objeto cotidiano convertido en una pieza única.',
         'imagen' => 'guitarra.webp',
         'alt' => 'Detalle del cuerpo de una guitarra eléctrica pintada a mano en azules y ocres',
         'enlace' => 'https://www.instagram.com/p/DhQeWqKDwK4/',
