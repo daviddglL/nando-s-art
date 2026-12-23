@@ -80,7 +80,7 @@ describe('vista de la galería', () => {
         const conMiniaturas = dom.carrusel.querySelector('img[alt="Obra 1"]');
         const sinMiniaturas = dom.carrusel.querySelector('img[alt="Obra 2"]');
         expect(conMiniaturas.getAttribute('srcset')).toBe(srcset);
-        expect(conMiniaturas.getAttribute('sizes')).toBe('320px');
+        expect(conMiniaturas.getAttribute('sizes')).toBe('(min-width: 640px) min(62vw, 736px), 88vw');
         expect(sinMiniaturas.hasAttribute('srcset')).toBe(false);
         expect(sinMiniaturas.getAttribute('src')).toBe('/storage/obras/2.webp');
     });

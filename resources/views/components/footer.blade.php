@@ -2,15 +2,15 @@
     // Los datos de contacto salen de resources/contenido/paginas.php
     $contacto = \App\Galeria\Pagina::leer(\App\Galeria\Pagina::CONTACTO);
 @endphp
-<footer class="mt-24 bg-noche text-papel/75 grano">
-    <div class="contenedor py-16 grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+<footer class="bg-noche text-white/75">
+    <div class="contenedor py-16 lg:py-24 grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
-            <p class="font-display text-3xl md:text-4xl text-papel leading-tight">¿Tienes una idea?<br><span class="italic text-acento-claro">Pintémosla juntos.</span></p>
-            <a href="{{ route('paginas.contacto') }}" class="btn btn-acento mt-6">Pedir un presupuesto</a>
+            <p class="font-display text-4xl md:text-6xl font-extrabold leading-none tracking-tight text-white [font-stretch:112%]">Encarga tu cuadro</p>
+            <a href="{{ route('paginas.contacto') }}" class="btn btn-acento mt-8">Pedir un presupuesto</a>
         </div>
 
         <div>
-            <h2 class="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-papel/50 mb-4">La web</h2>
+            <h2 class="text-base font-semibold tracking-normal text-white mb-4 [font-stretch:100%]">La web</h2>
             <ul class="space-y-2">
                 <li><a href="{{ route('galeria') }}" class="hover:text-white">Galería</a></li>
                 <li><a href="{{ route('paginas.sobre-mi') }}" class="hover:text-white">Sobre mí</a></li>
@@ -19,7 +19,7 @@
         </div>
 
         <div>
-            <h2 class="font-sans text-xs font-semibold tracking-[0.2em] uppercase text-papel/50 mb-4">Contacto</h2>
+            <h2 class="text-base font-semibold tracking-normal text-white mb-4 [font-stretch:100%]">Contacto</h2>
             <ul class="space-y-2">
                 @if ($contacto->email)
                     <li><a href="mailto:{{ $contacto->email }}" class="hover:text-white break-all">{{ $contacto->email }}</a></li>
@@ -38,8 +38,8 @@
             </ul>
         </div>
     </div>
-    <div class="border-t border-white/10">
-        <div class="contenedor py-6 flex flex-col sm:flex-row gap-2 justify-between text-xs text-papel/50">
+    <div class="border-t border-white/20">
+        <div class="contenedor py-6 flex flex-col sm:flex-row gap-2 justify-between text-sm text-white/60">
             <p>© {{ date('Y') }} Nando's Art · Fernando Delgado. Todos los derechos reservados.</p>
             <p>Acuarela, óleo, rotulador y dibujo. Obras originales y por encargo.</p>
         </div>

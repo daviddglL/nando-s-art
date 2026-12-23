@@ -7,16 +7,11 @@
 @section('content')
 {{-- <section> y no <main>: el <main> ya lo pone el layout. El fondo cambia con el estilo (resources/js/galeria) --}}
 <section id="galeria-main" aria-labelledby="titulo-galeria" class="transition-colors duration-700 {{ $estilo?->background() ?? 'bg-papel' }}">
-    <div class="contenedor pt-14 pb-6">
-        <div class="flex flex-wrap items-end justify-between gap-6">
-            <div>
-                <p class="antetitulo">Obra original</p>
-                <h1 id="titulo-galeria" class="titulo-pagina mt-3">Galería</h1>
-            </div>
-        </div>
+    <div class="contenedor pt-12 lg:pt-16 pb-4">
+        <h1 id="titulo-galeria" class="titulo-pagina">Galería</h1>
 
         <!-- Estilos -->
-        <div class="mt-10 flex flex-wrap gap-2" role="group" aria-label="Filtrar por estilo">
+        <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por estilo">
             <button type="button" class="filtro-estilo btn btn-pequeno" aria-pressed="{{ $estilo ? 'false' : 'true' }}" data-style="">Todas</button>
             @foreach(Style::cases() as $style)
                 <button
@@ -35,7 +30,7 @@
             <input type="hidden" name="estilo" value="{{ $estilo?->value }}">
             <div>
                 <label for="filtro-categoria" class="etiqueta">Tema</label>
-                <select id="filtro-categoria" name="categoria" class="campo py-2 pr-10">
+                <select id="filtro-categoria" name="categoria" class="campo pr-10">
                     <option value="">Todos</option>
                     @foreach(Category::cases() as $category)
                         <option value="{{ $category->value }}" @selected($categoria === $category)>{{ $category->label() }}</option>
@@ -45,25 +40,27 @@
             <div class="grow sm:grow-0 sm:w-72">
                 <label for="filtro-busqueda" class="etiqueta">Buscar</label>
                 <input id="filtro-busqueda" type="search" name="q" value="{{ $busqueda }}" maxlength="100"
-                       placeholder="Nombre o descripción" class="campo py-2">
+                       placeholder="Nombre o descripción" class="campo">
             </div>
         </form>
     </div>
 
     <!-- Carrusel: lo pinta resources/js/galeria (MVI) -->
-    <div class="relative contenedor pb-20">
-        <div id="contenedor-muestras" class="flex justify-center items-center gap-5 min-h-[600px] py-8 overflow-hidden" aria-live="polite" aria-busy="true">
+    <div class="relative pb-16">
+        <div id="contenedor-muestras" class="flex justify-center items-center gap-6 lg:gap-10 min-h-[30rem] py-8 overflow-hidden" aria-live="polite" aria-busy="true">
             <p class="w-full text-center text-tinta-tenue py-12">Cargando obras…</p>
         </div>
 
         <!-- Flechas -->
-        <button id="prev" type="button" aria-label="Obra anterior" class="absolute left-2 sm:left-4 top-[calc(50%-2.5rem)] z-30 grid place-items-center w-12 h-12 rounded-full bg-papel-claro/90 border border-linea shadow-cuadro text-xl hover:bg-tinta hover:text-papel-claro transition disabled:opacity-30 disabled:pointer-events-none">
+        <div class="flex justify-center gap-3">
+        <button id="prev" type="button" aria-label="Obra anterior" class="btn btn-primario size-12 p-0">
             <span aria-hidden="true">←</span>
         </button>
-        <button id="next" type="button" aria-label="Obra siguiente" class="absolute right-2 sm:right-4 top-[calc(50%-2.5rem)] z-30 grid place-items-center w-12 h-12 rounded-full bg-papel-claro/90 border border-linea shadow-cuadro text-xl hover:bg-tinta hover:text-papel-claro transition disabled:opacity-30 disabled:pointer-events-none">
+        <button id="next" type="button" aria-label="Obra siguiente" class="btn btn-primario size-12 p-0">
             <span aria-hidden="true">→</span>
         </button>
-        <p class="text-center text-xs text-tinta-tenue">Usa las flechas del teclado o desliza el dedo para pasar de obra.</p>
+        </div>
+        <p class="mt-5 px-5 text-center text-sm text-tinta-suave">Usa las flechas del teclado o desliza el dedo para pasar de obra.</p>
     </div>
 </section>
 @endsection

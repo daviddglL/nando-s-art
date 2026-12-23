@@ -20,117 +20,91 @@
 @endpush
 
 @section('content')
-{{-- Portada: el nombre del artista y un pequeño collage de tres de sus obras --}}
-<section class="relative overflow-hidden grano">
-    <div class="contenedor grid lg:grid-cols-[1.05fr_1fr] gap-14 lg:gap-10 items-center pt-14 pb-20 lg:pt-20 lg:pb-28">
-        <div class="motion-safe:animate-aparecer">
-            <p class="antetitulo">Acuarela · Retrato · Paisaje</p>
-            <h1 class="mt-5 font-display text-[clamp(3rem,8vw,6.5rem)] leading-[0.95] font-medium tracking-tight">
-                Fernando<br><span class="italic text-acento">Delgado</span>
-            </h1>
-            <p class="mt-7 max-w-md texto-largo">Obras originales en acuarela, óleo y rotulador: retratos, paisajes y encargos hechos a mano.</p>
-            <div class="mt-9 flex flex-wrap gap-3">
-                <a href="{{ route('galeria') }}" class="btn btn-primario">Ver la galería <span aria-hidden="true">→</span></a>
-                <a href="{{ route('paginas.contacto') }}" class="btn btn-secundario">Pedir un encargo</a>
-            </div>
-        </div>
-
-        <div class="relative h-[26rem] sm:h-[32rem] lg:h-[36rem]" aria-label="Algunas obras de Fernando Delgado" role="group">
-            <figure class="absolute left-0 top-6 w-[58%] marco -rotate-3 motion-safe:animate-aparecer [animation-delay:120ms]">
-                <img src="{{ asset('images/mujer-960.webp') }}"
-                     srcset="{{ asset('images/mujer-480.webp') }} 480w, {{ asset('images/mujer-960.webp') }} 960w"
-                     sizes="(min-width: 1024px) 330px, 55vw" width="960" height="1200"
-                     alt="Retrato en acuarela de un hombre mayor de perfil, con turbante rojo y barba blanca sobre un fondo gris oscuro"
-                     class="w-full h-auto aspect-[4/5] object-cover">
-            </figure>
-            <figure class="absolute right-0 top-0 w-[46%] marco rotate-2 motion-safe:animate-aparecer [animation-delay:240ms]">
-                <img src="{{ asset('images/zig2-960.webp') }}"
-                     srcset="{{ asset('images/zig2-480.webp') }} 480w, {{ asset('images/zig2-960.webp') }} 960w"
-                     sizes="(min-width: 1024px) 260px, 45vw" width="960" height="960"
-                     alt="Retrato en acuarela de un hombre con gorra gris y barba canosa, mirando hacia la derecha"
-                     class="w-full h-auto aspect-square object-cover">
-            </figure>
-            <figure class="absolute right-[6%] bottom-0 w-[52%] marco -rotate-1 motion-safe:animate-aparecer [animation-delay:360ms]">
-                <img src="{{ asset('images/zig3-960.webp') }}"
-                     srcset="{{ asset('images/zig3-480.webp') }} 480w, {{ asset('images/zig3-960.webp') }} 960w"
-                     sizes="(min-width: 1024px) 300px, 50vw" width="960" height="720" loading="lazy"
-                     alt="Paisaje en acuarela de unas casas blancas junto a un río en calma, con hierba alta y cielo gris"
-                     class="w-full h-auto aspect-[4/3] object-cover">
-            </figure>
+{{-- Portada: el retrato del turbante, a sangre, se funde con el negro de la página --}}
+<section class="relative bg-noche text-white overflow-hidden">
+    <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[56%] relative h-[62svh] lg:h-auto">
+        <img src="{{ asset('images/portada-retrato.webp') }}"
+             srcset="{{ asset('images/portada-retrato-640.webp') }} 640w, {{ asset('images/portada-retrato.webp') }} 1175w"
+             sizes="(min-width: 1024px) 56vw, 100vw" width="1175" height="1545" fetchpriority="high"
+             alt="Retrato en acuarela de un hombre mayor de barba blanca con un turbante rojo y naranja, sobre fondo negro"
+             class="w-full h-full object-cover object-[50%_18%]">
+        <div class="absolute inset-0 bg-linear-to-t from-noche via-transparent via-35% to-transparent lg:bg-linear-to-r lg:from-noche lg:via-noche/0 lg:via-40% lg:to-transparent" aria-hidden="true"></div>
+    </div>
+    <div class="contenedor relative -mt-24 pb-14 lg:mt-0 lg:py-20 lg:min-h-[min(calc(100svh-4.5rem),52rem)] lg:flex lg:flex-col lg:justify-end">
+        <h1 class="font-display font-extrabold text-[clamp(3.25rem,10.5vw,10rem)] leading-[0.84] tracking-[-0.045em]">Fernando<br>Delgado</h1>
+        <p class="mt-7 max-w-md text-lg lg:text-xl leading-relaxed text-white/85">Retratos, paisajes y encargos en acuarela, óleo y rotulador. También clases y talleres en San Pedro Alcántara.</p>
+        <div class="mt-8 flex flex-wrap gap-3">
+            <a href="{{ route('galeria') }}" class="btn btn-acento">Ver la galería</a>
+            <a href="{{ route('paginas.contacto') }}" class="btn btn-secundario hover:border-white hover:bg-white hover:text-tinta">Pedir un encargo</a>
         </div>
     </div>
 </section>
 
 {{-- Talleres: carrusel centrado en un taller cada vez (resources/contenido/talleres.php, JS en resources/js/carrusel.js) --}}
 @if (count($talleres) > 0)
-    <section class="bg-papel-oscuro/60 border-y border-linea py-20 overflow-hidden" aria-labelledby="titulo-talleres" aria-roledescription="carrusel" data-carrusel>
-        <div class="contenedor text-center">
-            <p class="antetitulo">Taller de arte · San Pedro Alcántara</p>
-            <h2 id="titulo-talleres" class="titulo-seccion mt-3">Talleres y clases</h2>
-            <p class="mt-4 mx-auto max-w-xl text-tinta-suave">Pintura, dibujo y acuarela para todos los niveles, en Marbella.</p>
+    <section class="bg-acento text-white py-16 lg:py-24 overflow-hidden" aria-labelledby="titulo-talleres" aria-roledescription="carrusel" data-carrusel>
+        <div class="contenedor flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+            <h2 id="titulo-talleres" class="titulo-seccion text-white">Talleres y clases</h2>
+            <p class="max-w-md text-lg">Pintura, dibujo y acuarela para todos los niveles, en San Pedro Alcántara (Marbella).</p>
         </div>
 
         {{-- El relleno lateral deja centrar también la primera y la última. Sin JS se ven todas iguales y se deslizan con el dedo --}}
         <ul data-carrusel-pista tabindex="0" aria-label="Talleres y clases"
-            class="relative mt-6 flex gap-4 md:gap-8 overflow-x-auto snap-x snap-mandatory py-8 [--ancho:min(84vw,58rem)] px-[calc((100%-var(--ancho))/2)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-acento">
+            class="relative mt-10 flex gap-4 md:gap-8 overflow-x-auto snap-x snap-mandatory [--ancho:min(86vw,66rem)] px-[calc((100%-var(--ancho))/2)] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white">
             @foreach ($talleres as $taller)
-                <li class="snap-center snap-always shrink-0 w-(--ancho) grid md:grid-cols-2 bg-papel-claro shadow-cuadro transition duration-500 motion-reduce:transition-none data-inactiva:scale-90 data-inactiva:opacity-40 data-inactiva:cursor-pointer"
+                <li class="snap-center snap-always shrink-0 w-(--ancho) grid content-start md:content-stretch md:grid-cols-2 bg-white text-tinta transition duration-500 motion-reduce:transition-none data-inactiva:scale-[0.92] data-inactiva:opacity-45 data-inactiva:cursor-pointer"
                     role="group" aria-roledescription="diapositiva" aria-label="{{ $loop->iteration }} de {{ $loop->count }}: {{ $taller['titulo'] }}">
                     <img src="{{ asset('images/talleres/'.$taller['imagen']) }}" alt="{{ $taller['alt'] }}"
-                         width="640" height="640" loading="lazy" class="w-full h-full aspect-square object-cover">
-                    <div class="flex flex-col justify-center p-6 md:p-10">
+                         width="640" height="640" loading="lazy" class="w-full h-full aspect-[5/4] md:aspect-square object-cover">
+                    <div class="flex flex-col justify-center p-6 md:p-8 lg:p-12">
                         @if (! empty($taller['etiqueta']))
-                            <p class="antetitulo">{{ $taller['etiqueta'] }}</p>
+                            <p class="antetitulo md:text-base">{{ $taller['etiqueta'] }}</p>
                         @endif
-                        <h3 class="mt-3 font-display text-2xl md:text-4xl leading-tight">{{ $taller['titulo'] }}</h3>
-                        <p class="mt-4 text-sm md:text-base text-tinta-suave">{{ $taller['texto'] }}</p>
+                        <h3 class="mt-2 font-display font-extrabold text-3xl lg:text-5xl leading-none">{{ $taller['titulo'] }}</h3>
+                        <p class="mt-5 text-base lg:text-lg text-tinta-suave">{{ $taller['texto'] }}</p>
                         @if (! empty($taller['enlace']))
-                            <p class="mt-6"><a href="{{ $taller['enlace'] }}" target="_blank" rel="noopener noreferrer" class="enlace text-sm">Verlo en Instagram →</a></p>
+                            <p class="mt-6"><a href="{{ $taller['enlace'] }}" target="_blank" rel="noopener noreferrer" class="enlace">Verlo en Instagram</a></p>
                         @endif
                     </div>
                 </li>
             @endforeach
         </ul>
 
-        <div class="contenedor flex flex-col items-center gap-8">
+        <div class="contenedor mt-8 flex flex-wrap items-center justify-center sm:justify-between gap-6">
             {{-- Los controles necesitan JS: carrusel.js les quita el hidden --}}
-            <div class="flex items-center gap-4" data-carrusel-controles hidden>
-                <button type="button" class="btn btn-secundario size-11 p-0" data-carrusel-anterior aria-label="Taller anterior"><span aria-hidden="true">←</span></button>
+            <div class="flex items-center gap-3" data-carrusel-controles hidden>
+                <button type="button" class="btn btn-secundario size-12 p-0 hover:border-white hover:bg-white hover:text-tinta" data-carrusel-anterior aria-label="Taller anterior"><span aria-hidden="true">←</span></button>
                 <div class="flex">
                     @foreach ($talleres as $taller)
-                        <button type="button" data-carrusel-punto aria-label="Ver {{ $taller['titulo'] }}" class="group grid place-items-center h-11 w-7">
-                            <span class="block h-2 w-2 rounded-full bg-tinta/25 transition-all duration-300 group-hover:bg-tinta/50 group-aria-[current=true]:w-6 group-aria-[current=true]:bg-acento"></span>
+                        <button type="button" data-carrusel-punto aria-label="Ver {{ $taller['titulo'] }}" class="group grid place-items-center h-12 w-8">
+                            <span class="block h-1 w-5 bg-white/45 transition-all duration-300 group-hover:bg-white group-aria-[current=true]:w-7 group-aria-[current=true]:h-1.5 group-aria-[current=true]:bg-white"></span>
                         </button>
                     @endforeach
                 </div>
-                <button type="button" class="btn btn-secundario size-11 p-0" data-carrusel-siguiente aria-label="Taller siguiente"><span aria-hidden="true">→</span></button>
+                <button type="button" class="btn btn-secundario size-12 p-0 hover:border-white hover:bg-white hover:text-tinta" data-carrusel-siguiente aria-label="Taller siguiente"><span aria-hidden="true">→</span></button>
             </div>
-            <a href="{{ route('paginas.contacto') }}" class="btn btn-primario">Reservar plaza</a>
+            <a href="{{ route('paginas.contacto') }}" class="btn bg-white text-tinta hover:bg-noche hover:text-white">Reservar plaza</a>
         </div>
     </section>
 @endif
 
 {{-- Obras destacadas: las que tienen 'destacada' => true en resources/contenido/obras.php --}}
 @if ($destacadas->isNotEmpty())
-    <section class="contenedor py-20" aria-labelledby="titulo-destacadas">
-        <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
-            <div>
-                <p class="antetitulo">Selección del artista</p>
-                <h2 id="titulo-destacadas" class="titulo-seccion mt-3">Obras destacadas</h2>
-            </div>
-            <a href="{{ route('galeria') }}" class="enlace">Ver toda la galería →</a>
+    <section class="contenedor py-20 lg:py-28" aria-labelledby="titulo-destacadas">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-10 lg:mb-14">
+            <h2 id="titulo-destacadas" class="titulo-seccion">Obras destacadas</h2>
+            <a href="{{ route('galeria') }}" class="enlace text-lg">Ver toda la galería</a>
         </div>
-        <ul class="grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-12 md:gap-x-8">
+        {{-- La primera, grande; las demás, en columna a su lado (o en filas si hay más de tres) --}}
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 lg:gap-x-10">
             @foreach ($destacadas as $obra)
-                <li @class(['lg:translate-y-10' => $loop->iteration % 3 === 2])>
+                <li @class(['sm:col-span-2 lg:row-span-2' => $loop->first && $destacadas->count() > 2])>
                     <a href="{{ route('obras.show', $obra->slug) }}" class="group block">
-                        <div class="marco transition duration-500 group-hover:-translate-y-1 group-hover:shadow-flotante">
-                            <img src="{{ $obra->imagenUrl() }}" @if ($obra->srcset()) srcset="{{ $obra->srcset() }}" sizes="(min-width: 1024px) 340px, 45vw" @endif alt="{{ $obra->name }}" loading="lazy" class="w-full aspect-[4/5] object-cover">
+                        <div class="overflow-hidden bg-papel-oscuro">
+                            <img src="{{ $obra->imagenUrl() }}" @if ($obra->srcset()) srcset="{{ $obra->srcset() }}" sizes="(min-width: 1024px) {{ $loop->first ? '850px' : '420px' }}, 92vw" @endif alt="{{ $obra->name }}" loading="lazy" class="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-[1.03]">
                         </div>
-                        {{-- Cartela, como en una exposición --}}
-                        <span class="mt-4 block font-display text-xl leading-snug group-hover:text-acento transition">{{ $obra->name }}</span>
-                        <span class="mt-1 block text-sm text-tinta-tenue">{{ $obra->style->label() }} · {{ $obra->category->label() }}</span>
-                        <span class="mt-2 block text-sm font-semibold">{{ $obra->available ? $obra->precioTexto() : 'Vendida' }}</span>
+                        <span class="mt-4 block font-display font-bold text-xl lg:text-2xl leading-tight group-hover:text-acento transition">{{ $obra->name }}</span>
+                        <span class="mt-1 block text-tinta-suave">{{ $obra->style->label() }}, {{ $obra->height }} × {{ $obra->width }} cm. {{ $obra->available ? $obra->precioTexto() : 'Vendida' }}</span>
                     </a>
                 </li>
             @endforeach
@@ -138,49 +112,53 @@
     </section>
 @endif
 
-{{-- El artista: foto y comienzo del texto de «Sobre mí» (resources/contenido/paginas.php) --}}
-<section class="bg-papel-oscuro/60 border-y border-linea">
-    <div class="contenedor py-20 grid md:grid-cols-[minmax(0,20rem)_1fr] gap-12 items-center">
-        <img src="{{ $sobreMi->fotoUrl() ?? asset('images/nandofoto-352.webp') }}" alt="Fernando Delgado, el artista"
-             width="352" height="352" loading="lazy"
-             class="w-56 md:w-full aspect-square object-cover rounded-full mx-auto shadow-cuadro ring-8 ring-papel-claro">
+{{-- Cómo funciona un encargo --}}
+<section class="bg-lago" aria-labelledby="titulo-encargos">
+    <div class="contenedor grid lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-20 py-16 lg:py-24 items-center">
+        <img src="{{ asset('images/zig2-960.webp') }}"
+             srcset="{{ asset('images/zig2-480.webp') }} 480w, {{ asset('images/zig2-960.webp') }} 960w"
+             sizes="(min-width: 1024px) 42vw, 92vw" width="960" height="1396" loading="lazy"
+             alt="Retrato en acuarela de un hombre con gorra gris y barba canosa, mirando hacia la derecha"
+             class="w-full max-w-lg lg:max-w-none h-auto">
         <div>
-            <p class="antetitulo">El artista</p>
-            <h2 class="titulo-seccion mt-3">{{ $sobreMi->titulo }}</h2>
-            <p class="mt-6 texto-largo max-w-2xl whitespace-pre-line">{{ $presentacion }}</p>
-            <a href="{{ route('paginas.sobre-mi') }}" class="enlace inline-block mt-6">Seguir leyendo →</a>
+            <h2 id="titulo-encargos" class="titulo-seccion">Un cuadro pensado para ti</h2>
+            <p class="mt-6 max-w-xl text-lg lg:text-xl leading-relaxed">Un retrato, tu mascota, el paisaje de tu pueblo. Cuéntame la idea y te digo cuánto costaría, sin compromiso.</p>
+            <ol class="mt-10 border-t-2 border-tinta">
+                @foreach ([
+                    ['Cuéntame la idea', 'Escríbeme desde la página de contacto con las medidas y la técnica que te imaginas.'],
+                    ['Recibe el presupuesto', 'Te respondo por email con el precio y los detalles.'],
+                    ['Manos a la obra', 'Si te encaja, me pongo a pintar tu cuadro.'],
+                ] as [$paso, $texto])
+                    <li class="grid sm:grid-cols-[14rem_1fr] gap-x-6 gap-y-1 border-b border-tinta/30 py-5">
+                        <h3 class="text-xl font-bold leading-tight">{{ $paso }}</h3>
+                        <p>{{ $texto }}</p>
+                    </li>
+                @endforeach
+            </ol>
+            <a href="{{ route('paginas.contacto') }}" class="btn btn-primario mt-10">Escribirme</a>
         </div>
     </div>
 </section>
 
-{{-- Frase del día (resources/js/frase.js) --}}
-<section class="contenedor py-20 text-center" aria-labelledby="titulo-frase">
-    <h2 id="titulo-frase" class="antetitulo">Frase del día</h2>
-    <div id="frase-del-dia" class="mt-6 max-w-3xl mx-auto min-h-24" aria-live="polite"></div>
+{{-- El artista: foto y comienzo del texto de «Sobre mí» (resources/contenido/paginas.php) --}}
+<section class="contenedor py-20 lg:py-28 grid md:grid-cols-[1.4fr_1fr] gap-12 lg:gap-20 items-center">
+    <div>
+        <h2 class="titulo-seccion">{{ $sobreMi->titulo }}</h2>
+        <p class="mt-8 max-w-2xl text-xl lg:text-3xl leading-snug whitespace-pre-line">{{ $presentacion }}</p>
+        <a href="{{ route('paginas.sobre-mi') }}" class="enlace inline-block mt-8 text-lg">Seguir leyendo</a>
+    </div>
+    <img src="{{ $sobreMi->fotoUrl() ?? asset('images/nandofoto-352.webp') }}" alt="Fernando Delgado, el artista"
+         width="352" height="352" loading="lazy" class="w-full max-w-sm aspect-square object-cover md:justify-self-end">
 </section>
 
-{{-- Cómo funciona un encargo --}}
-<section class="contenedor pb-8" aria-labelledby="titulo-encargos">
-    <div class="lamina grid lg:grid-cols-[1fr_1.6fr] gap-10 items-center">
-        <div>
-            <p class="antetitulo">Por encargo</p>
-            <h2 id="titulo-encargos" class="titulo-seccion mt-3">Una obra pensada para ti</h2>
-            <p class="mt-4 text-tinta-suave">Un retrato, tu mascota, el paisaje de tu pueblo… Cuéntame la idea y te digo cuánto costaría, sin compromiso.</p>
-            <a href="{{ route('paginas.contacto') }}" class="btn btn-primario mt-6">Escribirme</a>
-        </div>
-        <ol class="grid sm:grid-cols-3 gap-6">
-            @foreach ([
-                ['Cuéntame la idea', 'Escríbeme desde la página de contacto con las medidas y la técnica que te imaginas.'],
-                ['Recibe el presupuesto', 'Te respondo por email con el precio y los detalles.'],
-                ['Manos a la obra', 'Si te encaja, me pongo a pintar tu cuadro.'],
-            ] as [$paso, $texto])
-                <li class="border-t border-tinta/15 pt-4">
-                    <span class="font-display text-3xl italic text-acento">{{ $loop->iteration }}</span>
-                    <h3 class="mt-2 font-sans text-base font-semibold">{{ $paso }}</h3>
-                    <p class="mt-1 text-sm text-tinta-suave">{{ $texto }}</p>
-                </li>
-            @endforeach
-        </ol>
+{{-- El paisaje del lago, de lado a lado, y la frase del día (resources/js/frase.js la enseña solo si llega) --}}
+<section class="bg-papel-oscuro" aria-label="Paisaje en acuarela y frase del día">
+    <img src="{{ asset('images/zig3-960.webp') }}" width="960" height="772" loading="lazy"
+         alt="Paisaje en acuarela de unas casas blancas junto a un río en calma, con hierba alta y cielo gris"
+         class="contenedor py-16 lg:py-24 max-w-5xl h-auto">
+    <div class="contenedor pb-16 lg:pb-24 max-w-5xl" data-frase hidden>
+        <h2 class="antetitulo tracking-normal [font-stretch:100%]">Frase del día</h2>
+        <div id="frase-del-dia" class="mt-4" aria-live="polite"></div>
     </div>
 </section>
 @endsection

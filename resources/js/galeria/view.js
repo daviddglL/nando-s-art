@@ -2,15 +2,18 @@ import { tarjetasVisibles } from './state.js';
 
 const CLASES_MAIN = 'transition-colors duration-700';
 const CLASES_BOTON = 'filtro-estilo btn btn-pequeno';
-const BOTON_INACTIVO = 'border border-tinta/15 bg-papel-claro/70 text-tinta-suave hover:border-tinta hover:text-tinta';
+const BOTON_INACTIVO = 'border border-tinta/40 text-tinta hover:border-tinta hover:bg-tinta hover:text-white';
 
 // Aspecto de cada tarjeta según lo lejos que esté del centro.
 // En pantallas pequeñas se ocultan las de los lados para que el carrusel no se desborde.
 const CLASES_POSICION = {
     0: 'z-20 scale-100',
-    1: 'hidden sm:flex z-10 scale-[0.86] opacity-70 saturate-[0.85]',
-    2: 'hidden lg:flex z-0 scale-[0.74] opacity-35 saturate-50',
+    1: 'hidden sm:flex z-10 scale-[0.88] opacity-40',
+    2: 'hidden lg:flex z-0 scale-[0.78] opacity-20',
 };
+
+// La central ocupa casi toda la pantalla en móvil; todas miden lo mismo para que quede centrada
+const ANCHO = 'w-[88vw] sm:w-[min(62vw,46rem)] shrink-0';
 
 const crearElemento = (etiqueta, clases, texto) => {
     const el = document.createElement(etiqueta);
@@ -27,44 +30,44 @@ export function crearTarjeta({ obra, posicion }) {
     const central = posicion === 0;
     const tarjeta = crearElemento(
         'article',
-        `w-64 sm:w-72 shrink-0 flex flex-col transition-all duration-500 ease-out ${CLASES_POSICION[Math.abs(posicion)]}`,
+        `${ANCHO} flex flex-col transition-all duration-500 ease-out ${CLASES_POSICION[Math.abs(posicion)]}`,
     );
     tarjeta.dataset.posicion = String(posicion);
     if (!central) tarjeta.setAttribute('aria-hidden', 'true');
 
-    // La obra enmarcada, como colgada en la pared
-    const marco = crearElemento('div', `marco transition-shadow duration-500 ${central ? 'shadow-flotante' : ''}`);
+    // La obra entera, sin recortar
+    const marco = crearElemento('div', '');
     const imagen = document.createElement('img');
     imagen.src = obra.imagen_url;
-    // Con miniaturas WebP el navegador elige la más pequeña que llene la tarjeta (unos 300 px de ancho)
+    // Con miniaturas WebP el navegador elige la más pequeña que llene la tarjeta (como mucho 736 px de ancho)
     if (obra.srcset) {
         imagen.setAttribute('srcset', obra.srcset);
-        imagen.setAttribute('sizes', '320px');
+        imagen.setAttribute('sizes', '(min-width: 640px) min(62vw, 736px), 88vw');
     }
     imagen.alt = obra.name;
     imagen.loading = 'lazy';
-    imagen.className = 'w-full aspect-[4/5] object-cover bg-papel-oscuro';
+    imagen.className = 'w-full aspect-[4/3] object-contain object-bottom';
     marco.append(imagen);
 
     // Cartela: título, técnica y tema, medidas y precio (o «Vendida»)
-    const cartela = crearElemento('div', 'mt-5 px-1');
-    const detalles = [obra.style_label, obra.category_label].filter(Boolean).join(' · ');
+    const cartela = crearElemento('div', 'mt-5');
+    const detalles = [obra.style_label, obra.category_label].filter(Boolean).join(', ');
     cartela.append(
-        crearElemento('h3', 'font-display text-2xl leading-tight text-tinta', obra.name),
-        crearElemento('p', 'mt-1 text-sm text-tinta-suave', detalles),
-        crearElemento('p', 'text-sm text-tinta-tenue', `${medida(obra.height)} × ${medida(obra.width)} cm`),
+        crearElemento('h3', 'font-display font-extrabold text-3xl lg:text-4xl leading-none text-tinta', obra.name),
+        crearElemento('p', 'mt-3 text-tinta-suave', detalles),
+        crearElemento('p', 'text-tinta-suave', `${medida(obra.height)} × ${medida(obra.width)} cm`),
     );
 
     const pie = crearElemento('div', 'mt-4 flex items-center justify-between gap-3');
     if (obra.available === false) {
         pie.append(crearElemento('span', 'chip chip-vendida', 'Vendida'));
     } else {
-        pie.append(crearElemento('span', 'text-sm font-semibold text-tinta', obra.precio_texto ?? ''));
+        pie.append(crearElemento('span', 'font-semibold text-tinta', obra.precio_texto ?? ''));
     }
 
     // Enlace a la ficha de la obra (/obras/{slug}); solo se puede enfocar en la tarjeta central
     if (obra.url) {
-        const enlace = crearElemento('a', 'enlace text-sm', 'Ver obra →');
+        const enlace = crearElemento('a', 'enlace', 'Ver obra');
         enlace.href = obra.url;
         enlace.setAttribute('aria-label', `Ver la ficha de ${obra.name}`);
         if (!central) enlace.tabIndex = -1;
@@ -115,7 +118,7 @@ export function render(estado, dom, config) {
     const elementos = tarjetas.map(crearTarjeta);
     // Con un número par de tarjetas falta una a la derecha: un hueco invisible mantiene la central en el centro
     if (tarjetas.length % 2 === 0) {
-        const hueco = crearElemento('div', `w-64 sm:w-72 shrink-0 ${CLASES_POSICION[2]} invisible`);
+        const hueco = crearElemento('div', `${ANCHO} ${CLASES_POSICION[2]} invisible`);
         hueco.setAttribute('aria-hidden', 'true');
         elementos.push(hueco);
     }
