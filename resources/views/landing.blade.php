@@ -61,6 +61,48 @@
     </div>
 </section>
 
+{{-- Talleres: carrusel con los talleres y clases de Nando (resources/contenido/talleres.php, JS en resources/js/carrusel.js) --}}
+@if (count($talleres) > 0)
+    <section class="bg-papel-oscuro/60 border-y border-linea py-20" aria-labelledby="titulo-talleres">
+        <div class="contenedor" data-carrusel role="region" aria-roledescription="carrusel" aria-labelledby="titulo-talleres">
+            <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="antetitulo">Taller de arte · San Pedro Alcántara</p>
+                    <h2 id="titulo-talleres" class="titulo-seccion mt-3">Talleres y clases</h2>
+                    <p class="mt-4 max-w-xl text-tinta-suave">Pintura, dibujo y acuarela para todos los niveles, en el estudio de Marbella. No hace falta experiencia: solo ganas de pasarlo bien pintando.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button type="button" class="btn btn-secundario btn-pequeno" data-carrusel-anterior aria-controls="pista-talleres" aria-label="Taller anterior"><span aria-hidden="true">←</span></button>
+                    <button type="button" class="btn btn-secundario btn-pequeno" data-carrusel-siguiente aria-controls="pista-talleres" aria-label="Taller siguiente"><span aria-hidden="true">→</span></button>
+                </div>
+            </div>
+            <ul id="pista-talleres" data-carrusel-pista tabindex="0" aria-label="Talleres"
+                class="flex gap-5 md:gap-8 overflow-x-auto snap-x snap-mandatory pb-4 -mb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-acento">
+                @foreach ($talleres as $taller)
+                    <li class="snap-start shrink-0 w-[82%] sm:w-[46%] lg:w-[calc((100%-4rem)/3)]"
+                        role="group" aria-roledescription="diapositiva" aria-label="{{ $loop->iteration }} de {{ $loop->count }}: {{ $taller['titulo'] }}">
+                        <div class="marco">
+                            <img src="{{ asset('images/talleres/'.$taller['imagen']) }}" alt="{{ $taller['alt'] }}"
+                                 width="640" height="640" loading="lazy" class="w-full aspect-square object-cover">
+                        </div>
+                        @if (! empty($taller['etiqueta']))
+                            <p class="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-acento">{{ $taller['etiqueta'] }}</p>
+                        @endif
+                        <h3 class="mt-2 font-display text-2xl leading-snug">{{ $taller['titulo'] }}</h3>
+                        <p class="mt-2 text-sm text-tinta-suave">{{ $taller['texto'] }}</p>
+                        @if (! empty($taller['enlace']))
+                            <a href="{{ $taller['enlace'] }}" target="_blank" rel="noopener noreferrer" class="enlace inline-block mt-3 text-sm">Verlo en Instagram →</a>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+            <div class="mt-10">
+                <a href="{{ route('paginas.contacto') }}" class="btn btn-primario">Reservar plaza</a>
+            </div>
+        </div>
+    </section>
+@endif
+
 {{-- Obras destacadas: las que tienen 'destacada' => true en resources/contenido/obras.php --}}
 @if ($destacadas->isNotEmpty())
     <section class="contenedor py-20" aria-labelledby="titulo-destacadas">

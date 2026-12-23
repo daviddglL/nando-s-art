@@ -97,3 +97,15 @@ test('todas las respuestas llevan las cabeceras de seguridad', function () {
         ->assertHeader('X-Content-Type-Options', 'nosniff')
         ->assertHeader('Content-Security-Policy');
 });
+
+test('la portada enseña el carrusel de talleres con sus fotos', function () {
+    $talleres = require resource_path('contenido/talleres.php');
+
+    expect($talleres)->not->toBeEmpty();
+
+    $respuesta = $this->get('/')->assertOk()->assertSee('data-carrusel', false);
+    foreach ($talleres as $taller) {
+        expect(public_path('images/talleres/'.$taller['imagen']))->toBeFile();
+        $respuesta->assertSee($taller['titulo'])->assertSee(asset('images/talleres/'.$taller['imagen']), false);
+    }
+});
