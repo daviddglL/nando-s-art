@@ -11,11 +11,11 @@ document.addEventListener('DOMContentLoaded', function () {
         .then(data => {
             // textContent en vez de innerHTML: el texto viene de un servicio externo
             const cita = document.createElement('blockquote');
-            cita.className = 'font-display font-bold text-2xl md:text-4xl leading-tight text-tinta';
+            cita.className = 'font-display font-bold text-2xl md:text-4xl leading-tight text-white';
             cita.textContent = `«${data.phrase}»`;
 
             const autor = document.createElement('p');
-            autor.className = 'mt-4 text-tinta-suave';
+            autor.className = 'mt-4 text-white/75';
             autor.textContent = `— ${data.author ?? 'Anónimo'}`;
 
             fraseContainer.replaceChildren(cita, autor);

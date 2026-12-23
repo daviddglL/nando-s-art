@@ -33,7 +33,8 @@
         ['paginas.contacto', 'Contacto', ['paginas.contacto']],
     ];
 @endphp
-<body class="min-h-screen flex flex-col bg-papel text-tinta">
+{{-- La portada cambia el fondo con @section('fondo') para que toda la página sea una sola superficie --}}
+<body class="min-h-screen flex flex-col @yield('fondo', 'bg-papel text-tinta')">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primario">Saltar al contenido</a>
 
     <header class="sticky top-0 z-40 bg-noche text-white">

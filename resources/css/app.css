@@ -7,7 +7,7 @@
 /*
   Sistema de diseño «Tinta y papel»: los colores salen de los cuadros de Nando.
   Negro de aguada, el bermellón del turbante, el gris azulado del lago y papel blanco. Sin sombras.
-  Los bloques son tarjetas muy redondeadas (.tarjeta); los cuadros de la galería y la ficha se ven enteros, sin redondear.
+  La portada es una sola superficie negra, sin franjas de color. Fotos y tarjetas van redondeadas; los cuadros de la galería y la ficha se ven enteros, sin redondear.
   Una sola familia, Archivo: ancha y con peso en los títulos, normal en el texto. Va en el CSS compilado (CSP).
 */
 @theme {
@@ -161,11 +161,6 @@
 
     .error-campo {
         @apply mt-1.5 text-sm text-red-700;
-    }
-
-    /* Bloque grande de color, separado de los bordes de la pantalla */
-    .tarjeta {
-        @apply mx-3 overflow-hidden rounded-[1.75rem] sm:mx-5 sm:rounded-[2.5rem] lg:mx-8 2xl:mx-auto 2xl:max-w-[92rem];
     }
 
     /* Estado de una obra y avisos */

@@ -6,7 +6,7 @@
 |--------------------------------------------------------------------------
 |
 | Los talleres y clases de Nando, sacados de su Instagram (@nandodelgadoart).
-| Cada uno sale como una diapositiva del carrusel, en este orden.
+| Cada uno sale como una diapositiva del carrusel, en este orden. La tarjeta es pequeña: mejor textos de unos 150 caracteres.
 | Para quitar uno, se borra su bloque; para añadir otro, se copia uno y se cambian los datos.
 |
 | - etiqueta: texto corto encima del título (fecha, «Cada semana»…) o null
@@ -20,7 +20,7 @@ return [
     [
         'etiqueta' => 'Sábado 23 de enero',
         'titulo' => 'Pintura sobre tela vaquera',
-        'texto' => 'Traes tu chaqueta o tu prenda vaquera y te la llevas pintada por ti, con acrílico. No hace falta saber pintar: te ayudo con la idea, el dibujo y la técnica paso a paso. Turnos de 10:00 a 13:30 y de 16:30 a 20:00, 40 €, materiales incluidos, 6 plazas por turno, a partir de 13 años.',
+        'texto' => 'Traes tu prenda vaquera y te la llevas pintada por ti, sin saber pintar. Turnos de 10:00 a 13:30 y de 16:30 a 20:00. 40 € con materiales, desde 13 años.',
         'imagen' => 'vaquera.webp',
         'alt' => 'Espalda de una chaqueta vaquera pintada a mano con remolinos amarillos y azules como en La noche estrellada',
         'enlace' => 'https://www.instagram.com/p/DhDNZieDmnp/',
