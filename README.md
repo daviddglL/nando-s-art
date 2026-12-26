@@ -79,7 +79,7 @@ GitHub ejecuta los tests y las pruebas en cada pull request.
 
 ## Despliegue en producción
 
-En el `.env` del servidor: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://…`, `MAIL_*` y `CONTACTO_EMAIL`. La sesión (que solo usa el formulario) y la caché van en ficheros de `storage/`, así que esa carpeta tiene que poder escribirse.
+En el `.env` del servidor: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://…`, `MAIL_*` y `CONTACTO_EMAIL`. `APP_URL` tiene que ser el dominio real: la web solo responde a ese dominio (con o sin `www`), y a cualquier otro le da un error 400. La sesión (que solo usa el formulario) y la caché van en ficheros de `storage/`, así que esa carpeta tiene que poder escribirse.
 
 En cada despliegue, `./deploy.sh` desde la carpeta del proyecto. Hace estos pasos y, si alguno falla, se para y vuelve a poner la web en marcha:
 

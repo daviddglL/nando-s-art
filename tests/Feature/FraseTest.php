@@ -30,3 +30,21 @@ test('si no hay conexión con el servicio, responde 503 sin romper la web', func
 
     $this->getJson('/frase-proxy')->assertStatus(503);
 });
+
+test('tras un fallo no se vuelve a llamar al servicio hasta pasados unos minutos', function () {
+    Http::fake(['*' => Http::response([], 500)]);
+
+    $this->getJson('/frase-proxy')->assertStatus(503);
+    $this->getJson('/frase-proxy')->assertStatus(503);
+    Http::assertSentCount(1);
+
+    $this->travel(11)->minutes();
+    $this->getJson('/frase-proxy')->assertStatus(503);
+    Http::assertSentCount(2);
+});
+
+test('no se fía de lo que mande el servicio', function (mixed $frase) {
+    Http::fake(['*' => Http::response(['phrase' => $frase, 'extra' => 'x'])]);
+
+    $this->getJson('/frase-proxy')->assertStatus(503);
+})->with(['lista' => [['a']], 'texto enorme' => [str_repeat('a', 501)]]);

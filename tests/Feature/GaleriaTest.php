@@ -91,6 +91,10 @@ test('el menú no enseña nada de cuentas', function () {
         ->assertSee(route('paginas.contacto'), false);
 });
 
+test('un filtro manipulado como lista no rompe la página', function (string $url) {
+    $this->get($url)->assertOk();
+})->with(['/galeria?estilo[]=x', '/galeria?categoria[]=x', '/galeria?q[]=x', '/contacto?obra[]=x']);
+
 test('todas las respuestas llevan las cabeceras de seguridad', function () {
     $this->get('/')
         ->assertHeader('X-Frame-Options', 'DENY')

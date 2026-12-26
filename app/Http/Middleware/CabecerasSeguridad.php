@@ -43,6 +43,9 @@ class CabecerasSeguridad
             }
         }
 
+        // No anunciar la versión de PHP
+        header_remove('X-Powered-By');
+
         return $response;
     }
 }
