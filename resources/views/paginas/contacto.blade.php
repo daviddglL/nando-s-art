@@ -3,15 +3,14 @@
 @section('description', $pagina->resumen())
 
 @section('content')
-<article class="contenedor py-16 md:py-24">
+<article class="contenedor py-12 lg:py-20 lg:pb-28">
     <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-14 lg:gap-20 items-start">
         <div>
-            <p class="antetitulo">Hablemos</p>
-            <h1 class="titulo-pagina mt-3">{{ $pagina->titulo }}</h1>
+            <h1 class="titulo-pagina">{{ $pagina->titulo }}</h1>
             <div class="mt-8 texto-largo whitespace-pre-line">{{ $pagina->contenido }}</div>
 
             @if ($pagina->email || $pagina->telefono || $pagina->instagram || $pagina->ubicacion)
-                <dl class="mt-10 grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-8 border-t border-linea">
+                <dl class="mt-10 grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-8 border-t-2 border-tinta">
                     @if ($pagina->email)
                         <dt class="pt-4 sm:py-4 sm:border-b border-linea text-sm text-tinta-tenue">Email</dt>
                         <dd class="pb-4 sm:py-4 border-b border-linea"><a href="mailto:{{ $pagina->email }}" class="enlace break-all">{{ $pagina->email }}</a></dd>
@@ -31,18 +30,18 @@
                 </dl>
             @endif
 
-            <div class="mt-10 rounded-2xl bg-noche text-papel/80 p-7 grano">
-                <h2 class="font-display text-2xl text-papel">¿Tienes una idea para un encargo?</h2>
-                <p class="mt-2 text-sm">Cuéntamela en el formulario: medidas, técnica y qué te imaginas. Te respondo por email con un presupuesto y, si tienes una foto de referencia, te diré cómo mandármela.</p>
+            <div class="mt-10 rounded-3xl bg-lago p-7">
+                <h2 class="font-display font-bold text-2xl leading-tight">¿Tienes una idea para un encargo?</h2>
+                <p class="mt-3">Cuéntamela en el formulario: medidas, técnica y qué te imaginas. Te respondo por email con un presupuesto y, si tienes una foto de referencia, te diré cómo mandármela.</p>
             </div>
         </div>
 
         {{-- El mensaje llega por email al artista (MensajeContactoController); no se guarda nada --}}
-        <form id="formulario-contacto" method="POST" action="{{ route('contacto.enviar') }}" class="lamina space-y-5 scroll-mt-28">
+        <form id="formulario-contacto" method="POST" action="{{ route('contacto.enviar') }}" class="space-y-6 scroll-mt-28">
             @csrf
             <div>
-                <h2 class="font-display text-3xl">Escríbeme</h2>
-                <p class="mt-1 text-sm text-tinta-tenue">Te contesto al email que pongas.</p>
+                <h2 class="font-display font-extrabold text-3xl leading-none">Escríbeme</h2>
+                <p class="mt-3 text-tinta-suave">Te contesto al email que pongas.</p>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
@@ -66,7 +65,7 @@
                 <label for="contacto-web">Deja este campo vacío</label>
                 <input id="contacto-web" type="text" name="web" value="" tabindex="-1" autocomplete="off">
             </div>
-            <button type="submit" class="btn btn-primario w-full sm:w-auto">Enviar mensaje</button>
+            <button type="submit" class="btn btn-acento w-full sm:w-auto">Enviar mensaje</button>
         </form>
     </div>
 </article>

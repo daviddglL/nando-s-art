@@ -1,5 +1,7 @@
 /.phpunit.cache
 /node_modules
+/pruebas/informe
+/pruebas/resultados
 /public/build
 /public/hot
 /public/storage

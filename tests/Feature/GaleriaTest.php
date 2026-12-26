@@ -91,9 +91,25 @@ test('el menú no enseña nada de cuentas', function () {
         ->assertSee(route('paginas.contacto'), false);
 });
 
+test('un filtro manipulado como lista no rompe la página', function (string $url) {
+    $this->get($url)->assertOk();
+})->with(['/galeria?estilo[]=x', '/galeria?categoria[]=x', '/galeria?q[]=x', '/contacto?obra[]=x']);
+
 test('todas las respuestas llevan las cabeceras de seguridad', function () {
     $this->get('/')
         ->assertHeader('X-Frame-Options', 'DENY')
         ->assertHeader('X-Content-Type-Options', 'nosniff')
         ->assertHeader('Content-Security-Policy');
+});
+
+test('la portada enseña el carrusel de talleres con sus fotos', function () {
+    $talleres = require resource_path('contenido/talleres.php');
+
+    expect($talleres)->not->toBeEmpty();
+
+    $respuesta = $this->get('/')->assertOk()->assertSee('data-carrusel', false);
+    foreach ($talleres as $taller) {
+        expect(public_path('images/talleres/'.$taller['imagen']))->toBeFile();
+        $respuesta->assertSee($taller['titulo'])->assertSee(asset('images/talleres/'.$taller['imagen']), false);
+    }
 });

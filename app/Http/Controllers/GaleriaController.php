@@ -14,9 +14,9 @@ class GaleriaController extends Controller
     public function index(Request $request)
     {
         return view('galeria', [
-            'estilo' => Style::tryFrom((string) $request->query('estilo')),
-            'categoria' => Category::tryFrom((string) $request->query('categoria')),
-            'busqueda' => Str::limit(trim((string) $request->query('q')), 100, ''),
+            'estilo' => Style::tryFrom($this->textoDeLaUrl($request, 'estilo')),
+            'categoria' => Category::tryFrom($this->textoDeLaUrl($request, 'categoria')),
+            'busqueda' => Str::limit(trim($this->textoDeLaUrl($request, 'q')), 100, ''),
         ]);
     }
 }

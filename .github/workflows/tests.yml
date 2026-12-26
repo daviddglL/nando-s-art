@@ -65,6 +65,54 @@ jobs:
       - name: Auditoría de dependencias JS
         run: npm audit --audit-level=high
 
+  pruebas:
+    runs-on: ubuntu-latest
+    name: Pruebas en navegador
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.4
+          extensions: dom, curl, libxml, mbstring, zip
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          composer install --prefer-dist --no-interaction --no-progress
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Build de assets
+        run: npm run build
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+
+      - name: Pruebas en navegador (Playwright)
+        run: npm run pruebas
+
+      # Si algo falla, el informe con capturas se descarga desde la página de la ejecución
+      - name: Guardar el informe
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: informe-pruebas
+          path: pruebas/informe
+          retention-days: 7
+
   tests:
     runs-on: ubuntu-latest
 
