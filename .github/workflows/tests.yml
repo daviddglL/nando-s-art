@@ -68,6 +68,7 @@ jobs:
   pruebas:
     runs-on: ubuntu-latest
     name: Pruebas en navegador
+    timeout-minutes: 10
 
     steps:
       - name: Checkout code

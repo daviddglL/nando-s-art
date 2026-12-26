@@ -25,11 +25,14 @@ export default defineConfig({
     webServer: urlExterna
         ? undefined
         : {
-              // --no-reload: sin él, artisan no pasa estas variables a la web
-              command: `php artisan serve --no-reload --host=127.0.0.1 --port=${PUERTO}`,
+              // Lo mismo que hace `php artisan serve`, pero sin él: artisan deja el servidor en otro grupo de procesos,
+              // Playwright no puede cerrarlo al terminar y las pruebas se quedan colgadas
+              command: `php -S 127.0.0.1:${PUERTO} ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php`,
+              cwd: 'public',
+              stderr: 'ignore', // php -S escribe ahí una línea por petición
               url: `http://127.0.0.1:${PUERTO}`,
               reuseExistingServer: false,
               // Los correos no salen de aquí y el límite de mensajes por minuto no corta las pruebas
-              env: { MAIL_MAILER: 'array', CACHE_STORE: 'array' },
+              env: { PHP_CLI_SERVER_WORKERS: '4', MAIL_MAILER: 'array', CACHE_STORE: 'array' },
           },
 });
