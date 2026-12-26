@@ -55,6 +55,28 @@ CONTACTO_EMAIL=info@fernandodelgadoart.com
 
 Hay un límite de 3 mensajes por minuto y 10 por hora desde la misma IP, y un campo oculto que solo rellenan los bots.
 
+## Tests y pruebas
+
+**Tests** (carpeta `tests/`): comprueban cada pieza por separado, en segundos.
+
+```bash
+php artisan test   # PHP: páginas, API, contenido, formulario y frase del día
+npm test           # JavaScript: galería, carrusel, menú, visor, Gmail y frase del día
+```
+
+**Pruebas** (carpeta `pruebas/`): abren la web en un navegador de verdad, en tamaño de ordenador y de móvil, y la recorren como un visitante: menú, talleres, filtros, visor y formulario.
+
+```bash
+npx playwright install chromium   # solo la primera vez
+npm run build
+npm run pruebas
+npm run pruebas:informe           # abre el informe, con capturas de lo que falle
+```
+
+Arrancan su propia web en el puerto 8123 y no mandan ningún correo. Para probar una que ya está en marcha se pone su dirección en `PRUEBAS_URL`; en ese caso se salta el envío del formulario.
+
+GitHub ejecuta los tests y las pruebas en cada pull request.
+
 ## Despliegue en producción
 
 En el `.env` del servidor: `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://…`, `MAIL_*` y `CONTACTO_EMAIL`. La sesión (que solo usa el formulario) y la caché van en ficheros de `storage/`, así que esa carpeta tiene que poder escribirse.
