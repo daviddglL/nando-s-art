@@ -24,15 +24,6 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('head')
 </head>
-@php
-    // Enlaces del menú principal: [ruta, texto, rutas que lo marcan como página actual]
-    $menu = [
-        ['landing', 'Inicio', ['landing']],
-        ['galeria', 'Galería', ['galeria', 'obras.*']],
-        ['paginas.sobre-mi', 'Sobre mí', ['paginas.sobre-mi']],
-        ['paginas.contacto', 'Contacto', ['paginas.contacto']],
-    ];
-@endphp
 {{-- La portada cambia el fondo con @section('fondo') para que toda la página sea una sola superficie --}}
 <body class="min-h-screen flex flex-col @yield('fondo', 'bg-papel text-tinta')">
     <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primario">Saltar al contenido</a>
@@ -53,9 +44,10 @@
 
             <ul id="menu-principal"
                 class="hidden w-full md:w-auto md:flex flex-col md:flex-row gap-2 md:gap-8 md:items-center border-t border-white/20 md:border-0 pt-4 md:pt-0">
-                @foreach ($menu as [$ruta, $texto, $activas])
+                {{-- $menu: App\Galeria\Menu (Inicio, Galería y las páginas de resources/contenido/paginas.php) --}}
+                @foreach ($menu as $enlace)
                     <li>
-                        <a href="{{ route($ruta) }}" class="nav-enlace" @if (request()->routeIs(...$activas)) aria-current="page" @endif>{{ $texto }}</a>
+                        <a href="{{ route($enlace['ruta']) }}" class="nav-enlace" @if (request()->routeIs(...$enlace['activa'])) aria-current="page" @endif>{{ $enlace['texto'] }}</a>
                     </li>
                 @endforeach
                 <li>

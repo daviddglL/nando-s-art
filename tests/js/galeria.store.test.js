@@ -44,7 +44,7 @@ describe('store', () => {
 
         await store.dispatch(seleccionarEstilo('acuarela'));
 
-        expect(fetchFn).toHaveBeenCalledWith('/api/products?style=acuarela', expect.any(Object));
+        expect(fetchFn).toHaveBeenCalledWith('/api/obras?estilo=acuarela', expect.any(Object));
         expect(store.getState()).toMatchObject({ estilo: 'acuarela', cargando: false, indice: 1 });
         expect(store.getState().obras).toHaveLength(3);
     });
@@ -57,7 +57,7 @@ describe('store', () => {
         await store.dispatch(seleccionarCategoria('retrato'));
         await store.dispatch(buscar('gato'));
 
-        expect(fetchFn).toHaveBeenLastCalledWith('/api/products?style=oleo&category=retrato&q=gato', expect.any(Object));
+        expect(fetchFn).toHaveBeenLastCalledWith('/api/obras?estilo=oleo&categoria=retrato&q=gato', expect.any(Object));
         expect(store.getState()).toMatchObject({ categoria: 'retrato', busqueda: 'gato', cargando: false });
     });
 
@@ -80,7 +80,7 @@ describe('cargarObras', () => {
 
         await cargarObras(filtros('a&b', { busqueda: 'x?y' }), fetchFn);
 
-        expect(fetchFn.mock.calls[0][0]).toBe('/api/products?style=a%26b&q=x%3Fy');
+        expect(fetchFn.mock.calls[0][0]).toBe('/api/obras?estilo=a%26b&q=x%3Fy');
     });
 
     it('devuelve OBRAS_CARGADAS con el array data de la API y la clave de los filtros', async () => {

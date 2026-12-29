@@ -16,26 +16,8 @@ final class Imagen
     // Por encima de esto no se intenta abrir (una foto de 100 Mpx no es una foto razonable de una obra)
     public const MAX_PIXELES = 100_000_000;
 
-    /**
-     * Ancho y alto de la imagen ya girada según su EXIF (null si no es una imagen).
-     *
-     * @return array{0: int, 1: int}|null
-     */
-    public static function medidas(string $bytes): ?array
-    {
-        $info = @getimagesizefromstring($bytes);
-        if ($info === false) {
-            return null;
-        }
-
-        [$ancho, $alto] = $info;
-
-        // Las orientaciones 5 a 8 son giros de 90 grados: el ancho y el alto se cambian
-        return self::orientacion($bytes) >= 5 ? [$alto, $ancho] : [$ancho, $alto];
-    }
-
     // Orientación EXIF (1 = normal). Solo los JPEG la llevan en la práctica.
-    public static function orientacion(string $bytes): int
+    private static function orientacion(string $bytes): int
     {
         if (! function_exists('exif_read_data') || ! str_starts_with($bytes, "\xFF\xD8")) {
             return 1;
@@ -79,7 +61,7 @@ final class Imagen
     }
 
     // Aplica la orientación EXIF: el navegador gira la original solo, pero GD no
-    public static function orientar(GdImage $imagen, int $orientacion): GdImage
+    private static function orientar(GdImage $imagen, int $orientacion): GdImage
     {
         if (in_array($orientacion, [2, 4, 5, 7], true)) {
             imageflip($imagen, IMG_FLIP_HORIZONTAL);
@@ -103,25 +85,6 @@ final class Imagen
         imagedestroy($imagen);
 
         return $girada;
-    }
-
-    // Reduce la imagen para que su lado mayor no pase de $ladoMaximo (si ya cabe, la devuelve tal cual)
-    public static function reducir(GdImage $imagen, int $ladoMaximo): GdImage
-    {
-        $ancho = imagesx($imagen);
-        $alto = imagesy($imagen);
-        if (max($ancho, $alto) <= $ladoMaximo) {
-            return $imagen;
-        }
-
-        $nuevoAncho = $ancho >= $alto ? $ladoMaximo : (int) round($ancho * $ladoMaximo / $alto);
-        $reducida = imagescale($imagen, max($nuevoAncho, 1));
-        if ($reducida === false) {
-            return $imagen;
-        }
-        imagedestroy($imagen);
-
-        return $reducida;
     }
 
     // Una foto de 4000×3000 ocupa unos 60 MB al decodificarla: se sube el límite solo si hace falta

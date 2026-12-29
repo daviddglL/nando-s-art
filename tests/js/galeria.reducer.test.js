@@ -9,9 +9,9 @@ import {
     siguienteObra,
 } from '../../resources/js/galeria/intents.js';
 import { reducer } from '../../resources/js/galeria/reducer.js';
-import { claveFiltros, estadoInicial, parametrosApi, parametrosUrl, tarjetasVisibles } from '../../resources/js/galeria/state.js';
+import { claveFiltros, estadoInicial, parametros, tarjetasVisibles } from '../../resources/js/galeria/state.js';
 
-const obras = (n) => Array.from({ length: n }, (_, i) => ({ id: i + 1, name: `Obra ${i + 1}` }));
+const obras = (n) => Array.from({ length: n }, (_, i) => ({ id: i + 1, titulo: `Obra ${i + 1}` }));
 // Las respuestas de la API llegan con la clave de los filtros con los que se pidieron
 const cargadas = (estado, lista) => reducer(estado, obrasCargadas(claveFiltros(estado), lista));
 const conObras = (n, estilo = 'acuarela') => cargadas(reducer(estadoInicial, seleccionarEstilo(estilo)), obras(n));
@@ -99,10 +99,10 @@ describe('filtros combinados', () => {
     it('arma los parámetros de la API y de la URL sin los filtros vacíos', () => {
         const filtros = { estilo: 'oleo', categoria: '', busqueda: 'gato & perro' };
 
-        expect(parametrosApi(filtros)).toBe('style=oleo&q=gato+%26+perro');
-        expect(parametrosUrl({ ...filtros, categoria: 'retrato' })).toBe('estilo=oleo&categoria=retrato&q=gato+%26+perro');
-        expect(parametrosUrl(estadoInicial)).toBe('');
-        expect(parametrosApi({ ...filtros, estilo: '' })).toBe('q=gato+%26+perro');
+        expect(parametros(filtros)).toBe('estilo=oleo&q=gato+%26+perro');
+        expect(parametros({ ...filtros, categoria: 'retrato' })).toBe('estilo=oleo&categoria=retrato&q=gato+%26+perro');
+        expect(parametros(estadoInicial)).toBe('');
+        expect(parametros({ ...filtros, estilo: '' })).toBe('q=gato+%26+perro');
     });
 });
 

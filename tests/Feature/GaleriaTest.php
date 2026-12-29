@@ -1,6 +1,8 @@
 <?php
 
 use App\Galeria\Catalogo;
+use App\Galeria\Pagina;
+use App\Galeria\Taller;
 
 // Las páginas públicas salen con las obras de resources/contenido/obras.php
 
@@ -11,7 +13,7 @@ test('la portada enseña las obras destacadas y el comienzo de «Sobre mí»', f
 
     $respuesta = $this->get('/')->assertOk();
     foreach ($destacadas as $obra) {
-        $respuesta->assertSee($obra->name)->assertSee(route('obras.show', $obra->slug), false);
+        $respuesta->assertSee($obra->titulo)->assertSee($obra->url(), false);
     }
     $respuesta->assertSee('Soy Fernando Delgado');
 });
@@ -24,9 +26,9 @@ test('cada obra tiene su ficha con título, técnica, medidas y precio', functio
     foreach (app(Catalogo::class)->todas() as $obra) {
         $this->get("/obras/{$obra->slug}")
             ->assertOk()
-            ->assertSee($obra->name)
-            ->assertSee($obra->style->label())
-            ->assertSee("{$obra->height} x {$obra->width} cm")
+            ->assertSee($obra->titulo)
+            ->assertSee($obra->tecnica->etiqueta())
+            ->assertSee($obra->medidas())
             ->assertSee($obra->precioTexto())
             ->assertSee(route('paginas.contacto', ['obra' => $obra->slug]), false);
     }
@@ -39,32 +41,36 @@ test('una obra que no existe da 404', function () {
 test('la API de la galería da todas las obras en el orden del fichero', function () {
     $slugs = app(Catalogo::class)->todas()->pluck('slug')->all();
 
-    $this->getJson('/api/products')
+    $this->getJson('/api/obras')
         ->assertOk()
+        ->assertHeader('ETag')
         ->assertJsonCount(count($slugs), 'data')
         ->assertJsonPath('data.0.slug', $slugs[0])
-        ->assertJsonStructure(['data' => [['id', 'slug', 'name', 'description', 'precio_texto', 'available', 'height', 'width',
-            'style', 'style_label', 'category', 'category_label', 'imagen_url', 'srcset', 'imagenes', 'url']]]);
+        ->assertJsonStructure(['data' => [['slug', 'titulo', 'tecnica', 'tecnica_texto', 'tema', 'tema_texto', 'medidas',
+            'precio_texto', 'vendida', 'imagen_url', 'srcset', 'url']]]);
 });
 
-test('la API filtra por técnica, tema y texto (sin tildes ni mayúsculas)', function () {
-    $this->getJson('/api/products?category=paisaje')
+test('la API filtra por técnica, tema y texto (sin tildes ni mayúsculas), con los mismos parámetros que la página', function () {
+    $this->getJson('/api/obras?categoria=paisaje')
         ->assertOk()
         ->assertJsonCount(2, 'data');
 
-    $this->getJson('/api/products?q=MANSION')
+    $this->getJson('/api/obras?q=MANSION')
         ->assertOk()
         ->assertJsonCount(1, 'data')
         ->assertJsonPath('data.0.slug', 'mansion-en-el-bosque');
 
-    $this->getJson('/api/products?style=oleo')->assertOk()->assertJsonCount(0, 'data');
-    $this->getJson('/api/products?style=no-existe')->assertUnprocessable();
+    $this->getJson('/api/obras?estilo=oleo')->assertOk()->assertJsonCount(0, 'data');
+
+    // Igual que en la página, un filtro que no existe se ignora
+    $total = app(Catalogo::class)->todas()->count();
+    $this->getJson('/api/obras?estilo=no-existe')->assertOk()->assertJsonCount($total, 'data');
+    $this->getJson('/api/obras?estilo[]=x')->assertOk()->assertJsonCount($total, 'data');
 });
 
-test('la API da una obra por su slug', function () {
-    $this->getJson('/api/products/casa-embrujada')->assertOk()->assertJsonPath('data.name', 'Casa Embrujada');
-    $this->getJson('/api/products/no-existe')->assertNotFound();
-});
+test('las direcciones viejas de la API y /storage no existen', function (string $url) {
+    $this->getJson($url)->assertNotFound();
+})->with(['/api/products', '/api/products/casa-embrujada', '/storage/x.txt']);
 
 test('el sitemap tiene las páginas y todas las obras', function () {
     $respuesta = $this->get('/sitemap.xml')->assertOk()->assertHeader('Content-Type', 'application/xml; charset=UTF-8');
@@ -72,7 +78,9 @@ test('el sitemap tiene las páginas y todas las obras', function () {
     foreach (app(Catalogo::class)->todas() as $obra) {
         $respuesta->assertSee(route('obras.show', $obra->slug), false);
     }
-    $respuesta->assertSee(route('paginas.contacto'), false);
+    foreach (Pagina::todas() as $pagina) {
+        $respuesta->assertSee($pagina->url(), false);
+    }
 });
 
 test('robots.txt apunta al sitemap', function () {
@@ -103,13 +111,21 @@ test('todas las respuestas llevan las cabeceras de seguridad', function () {
 });
 
 test('la portada enseña el carrusel de talleres con sus fotos', function () {
-    $talleres = require resource_path('contenido/talleres.php');
+    $talleres = Taller::vigentes();
 
     expect($talleres)->not->toBeEmpty();
 
     $respuesta = $this->get('/')->assertOk()->assertSee('data-carrusel', false);
     foreach ($talleres as $taller) {
-        expect(public_path('images/talleres/'.$taller['imagen']))->toBeFile();
-        $respuesta->assertSee($taller['titulo'])->assertSee(asset('images/talleres/'.$taller['imagen']), false);
+        $respuesta->assertSee($taller->titulo)->assertSee($taller->imagenUrl(), false);
+    }
+});
+
+test('cada página de resources/contenido/paginas.php tiene su dirección y sale en el menú y el pie', function () {
+    $portada = $this->get('/')->assertOk();
+
+    foreach (Pagina::todas() as $pagina) {
+        $this->get($pagina->url())->assertOk()->assertSee($pagina->titulo);
+        expect(substr_count($portada->getContent(), 'href="'.$pagina->url().'"'))->toBeGreaterThanOrEqual(2);
     }
 });

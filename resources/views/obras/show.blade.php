@@ -1,34 +1,34 @@
 @extends('layouts.app')
-@section('title', "{$obra->name} · Nando's Art")
-@section('description', Str::limit($obra->description, 155))
+@section('title', "{$obra->titulo} · Nando's Art")
+@section('description', Str::limit($obra->descripcion, 155))
 @section('og_type', 'article')
 @section('og_image', $obra->imagenGrandeUrl())
 
 @php
     // La principal primero y después las adicionales, en el orden de resources/contenido/obras.php
-    $imagenes = collect([$obra])->concat($obra->imagenes);
+    $imagenes = $obra->todasLasFotos();
 
     // Datos estructurados: Google puede enseñar la obra con su imagen y, si está a la venta, su precio
     $jsonLd = array_filter([
         '@context' => 'https://schema.org',
         '@type' => 'VisualArtwork',
-        'name' => $obra->name,
-        'description' => $obra->description,
+        'name' => $obra->titulo,
+        'description' => $obra->descripcion,
         'image' => $imagenes->map(fn ($imagen) => $imagen->imagenGrandeUrl())->all(),
-        'url' => route('obras.show', $obra->slug),
+        'url' => $obra->url(),
         'artform' => 'Pintura',
-        'artMedium' => $obra->style->label(),
-        'genre' => $obra->category->label(),
-        'dateCreated' => $obra->year ? (string) $obra->year : null,
-        'height' => ['@type' => 'Distance', 'name' => "{$obra->height} cm"],
-        'width' => ['@type' => 'Distance', 'name' => "{$obra->width} cm"],
+        'artMedium' => $obra->tecnica->etiqueta(),
+        'genre' => $obra->tema->etiqueta(),
+        'dateCreated' => $obra->anio ? (string) $obra->anio : null,
+        'height' => ['@type' => 'Distance', 'name' => "{$obra->alto} cm"],
+        'width' => ['@type' => 'Distance', 'name' => "{$obra->ancho} cm"],
         'creator' => ['@type' => 'Person', 'name' => 'Fernando Delgado', 'url' => url('/')],
-        'offers' => $obra->available && $obra->price !== null ? [
+        'offers' => ! $obra->vendida && $obra->precio !== null ? [
             '@type' => 'Offer',
-            'price' => (string) $obra->price,
+            'price' => (string) $obra->precio,
             'priceCurrency' => 'EUR',
             'availability' => 'https://schema.org/InStock',
-            'url' => route('obras.show', $obra->slug),
+            'url' => $obra->url(),
         ] : null,
     ]);
 @endphp
@@ -42,20 +42,20 @@
     <nav aria-label="Migas de pan" class="text-tinta-suave">
         <a href="{{ route('galeria') }}" class="inline-block py-2.5 hover:text-tinta">Galería</a>
         <span class="mx-2" aria-hidden="true">/</span>
-        <a href="{{ route('galeria', ['estilo' => $obra->style->value]) }}" class="inline-block py-2.5 hover:text-tinta">{{ $obra->style->label() }}</a>
+        <a href="{{ route('galeria', ['estilo' => $obra->tecnica->value]) }}" class="inline-block py-2.5 hover:text-tinta">{{ $obra->tecnica->etiqueta() }}</a>
     </nav>
 
     <div class="mt-5 grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] gap-10 lg:gap-16 items-start">
         <div class="lg:sticky lg:top-28">
             {{-- Al pulsar la imagen se abre a pantalla completa (resources/js/lightbox.js) --}}
-            <button type="button" data-lightbox-abrir="visor-obra" data-lightbox-indice="0" class="group block w-full cursor-zoom-in bg-papel-oscuro rounded-3xl sm:rounded-[2rem] p-4 sm:p-8 lg:p-12" aria-label="Ampliar la imagen de {{ $obra->name }}">
+            <button type="button" data-lightbox-abrir="visor-obra" data-lightbox-indice="0" class="group block w-full cursor-zoom-in bg-papel-oscuro rounded-3xl sm:rounded-[2rem] p-4 sm:p-8 lg:p-12" aria-label="Ampliar la imagen de {{ $obra->titulo }}">
                 <img src="{{ $obra->imagenUrl() }}" @if ($obra->srcset()) srcset="{{ $obra->srcset() }}" sizes="(min-width: 1024px) 55vw, 92vw" @endif
-                     alt="{{ $obra->name }}" class="w-full max-h-[78vh] object-contain">
+                     alt="{{ $obra->titulo }}" class="w-full max-h-[78vh] object-contain">
             </button>
 
             {{-- Las demás imágenes de la obra: cada miniatura abre el visor en la suya --}}
             @if ($imagenes->count() > 1)
-                <ul class="mt-4 grid grid-cols-5 sm:grid-cols-6 gap-2" aria-label="Más imágenes de {{ $obra->name }}">
+                <ul class="mt-4 grid grid-cols-5 sm:grid-cols-6 gap-2" aria-label="Más imágenes de {{ $obra->titulo }}">
                     @foreach ($imagenes as $imagen)
                         <li>
                             <button type="button" data-lightbox-abrir="visor-obra" data-lightbox-indice="{{ $loop->index }}" class="block w-full cursor-zoom-in" aria-label="Ver la imagen {{ $loop->iteration }} de {{ $imagenes->count() }}">
@@ -68,29 +68,29 @@
         </div>
 
         <div>
-            <p class="antetitulo">{{ $obra->style->label() }}, {{ mb_strtolower($obra->category->label()) }}</p>
-            <h1 class="titulo-pagina lg:text-6xl mt-3">{{ $obra->name }}</h1>
+            <p class="antetitulo">{{ $obra->tecnica->etiqueta() }}, {{ mb_strtolower($obra->tema->etiqueta()) }}</p>
+            <h1 class="titulo-pagina lg:text-6xl mt-3">{{ $obra->titulo }}</h1>
             <p class="mt-5">
-                @if ($obra->available)
+                @if (! $obra->vendida)
                     <span class="chip chip-disponible"><span class="w-1.5 h-1.5 rounded-full bg-salvia" aria-hidden="true"></span>Disponible</span>
                 @else
                     <span class="chip chip-vendida">Vendida</span>
                 @endif
             </p>
 
-            <p class="mt-8 texto-largo whitespace-pre-line">{{ $obra->description }}</p>
+            <p class="mt-8 texto-largo whitespace-pre-line">{{ $obra->descripcion }}</p>
 
             {{-- Cartela con la ficha técnica --}}
             <dl class="mt-10 grid grid-cols-[auto_1fr] gap-x-8 border-t-2 border-tinta">
                 <dt class="py-3 border-b border-linea text-tinta-tenue">Técnica</dt>
-                <dd class="py-3 border-b border-linea">{{ $obra->style->label() }}</dd>
+                <dd class="py-3 border-b border-linea">{{ $obra->tecnica->etiqueta() }}</dd>
                 <dt class="py-3 border-b border-linea text-tinta-tenue">Tema</dt>
-                <dd class="py-3 border-b border-linea">{{ $obra->category->label() }}</dd>
+                <dd class="py-3 border-b border-linea">{{ $obra->tema->etiqueta() }}</dd>
                 <dt class="py-3 border-b border-linea text-tinta-tenue">Medidas</dt>
-                <dd class="py-3 border-b border-linea">{{ $obra->height }} x {{ $obra->width }} cm</dd>
-                @if ($obra->year)
+                <dd class="py-3 border-b border-linea">{{ $obra->medidas() }}</dd>
+                @if ($obra->anio)
                     <dt class="py-3 border-b border-linea text-tinta-tenue">Año</dt>
-                    <dd class="py-3 border-b border-linea">{{ $obra->year }}</dd>
+                    <dd class="py-3 border-b border-linea">{{ $obra->anio }}</dd>
                 @endif
                 <dt class="py-3 border-b border-linea text-tinta-tenue">Precio</dt>
                 <dd class="py-3 border-b border-linea font-bold">{{ $obra->precioTexto() }}</dd>
@@ -99,7 +99,7 @@
             {{-- El formulario de contacto sale con el mensaje ya empezado con el nombre de esta obra --}}
             <div class="mt-10 flex flex-wrap items-center gap-4">
                 <a href="{{ route('paginas.contacto', ['obra' => $obra->slug]) }}#formulario-contacto" class="btn btn-primario">
-                    {{ $obra->available ? ($obra->price === null ? 'Consultar precio' : 'Me interesa') : 'Pedir una obra parecida' }}
+                    {{ $obra->vendida ? 'Pedir una obra parecida' : ($obra->precio === null ? 'Consultar precio' : 'Me interesa') }}
                 </a>
             </div>
         </div>
@@ -108,17 +108,17 @@
     @if ($relacionadas->isNotEmpty())
         <section class="mt-24" aria-labelledby="titulo-relacionadas">
             <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
-                <h2 id="titulo-relacionadas" class="titulo-seccion">Más obras en {{ $obra->style->label() }}</h2>
-                <a href="{{ route('galeria', ['estilo' => $obra->style->value]) }}" class="enlace">Ver todas</a>
+                <h2 id="titulo-relacionadas" class="titulo-seccion">Más obras en {{ $obra->tecnica->etiqueta() }}</h2>
+                <a href="{{ route('galeria', ['estilo' => $obra->tecnica->value]) }}" class="enlace">Ver todas</a>
             </div>
             <ul class="grid grid-cols-2 md:grid-cols-4 gap-5 md:gap-8">
                 @foreach ($relacionadas as $otra)
                     <li>
-                        <a href="{{ route('obras.show', $otra->slug) }}" class="group block">
+                        <a href="{{ $otra->url() }}" class="group block">
                             <div class="overflow-hidden rounded-2xl bg-papel-oscuro">
-                                <img src="{{ $otra->imagenUrl() }}" @if ($otra->srcset()) srcset="{{ $otra->srcset() }}" sizes="(min-width: 768px) 25vw, 50vw" @endif alt="{{ $otra->name }}" loading="lazy" class="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-[1.03]">
+                                <img src="{{ $otra->imagenUrl() }}" @if ($otra->srcset()) srcset="{{ $otra->srcset() }}" sizes="(min-width: 768px) 25vw, 50vw" @endif alt="{{ $otra->titulo }}" loading="lazy" class="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-[1.03]">
                             </div>
-                            <span class="block mt-3 font-display font-bold text-lg leading-tight group-hover:text-acento transition">{{ $otra->name }}</span>
+                            <span class="block mt-3 font-display font-bold text-lg leading-tight group-hover:text-acento transition">{{ $otra->titulo }}</span>
                         </a>
                     </li>
                 @endforeach
@@ -127,11 +127,11 @@
     @endif
 </article>
 
-<dialog id="visor-obra" class="m-auto max-w-none max-h-none w-screen h-screen bg-noche/95 p-4 sm:p-10 backdrop:bg-noche/80" aria-label="{{ $obra->name }} a pantalla completa">
+<dialog id="visor-obra" class="m-auto max-w-none max-h-none w-screen h-screen bg-noche/95 p-4 sm:p-10 backdrop:bg-noche/80" aria-label="{{ $obra->titulo }} a pantalla completa">
     <button type="button" data-lightbox-cerrar class="absolute top-4 right-4 z-10 grid place-items-center w-11 h-11 text-white text-2xl hover:bg-white/10" aria-label="Cerrar">×</button>
     @foreach ($imagenes as $imagen)
         {{-- La de 1600 px y no la original (puede pesar varios MB); lazy: no se descarga hasta abrir el visor --}}
-        <img data-lightbox-imagen src="{{ $imagen->imagenGrandeUrl() }}" alt="{{ $obra->name }}{{ $imagenes->count() > 1 ? " ({$loop->iteration} de {$imagenes->count()})" : '' }}"
+        <img data-lightbox-imagen src="{{ $imagen->imagenGrandeUrl() }}" alt="{{ $obra->titulo }}{{ $imagenes->count() > 1 ? " ({$loop->iteration} de {$imagenes->count()})" : '' }}"
              loading="lazy" @if (! $loop->first) hidden @endif class="w-full h-full object-contain">
     @endforeach
     @if ($imagenes->count() > 1)

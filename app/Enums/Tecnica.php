@@ -2,10 +2,11 @@
 
 namespace App\Enums;
 
-// Técnica de una obra. Es la única lista de estilos: el fichero de obras, los filtros y la API salen de aquí.
-enum Style: string
+// Técnica de una obra ('tecnica' en resources/contenido/obras.php). Es la única lista: los filtros,
+// la API y los colores de la galería salen de aquí. Para añadir una basta con un caso nuevo y sus colores
+enum Tecnica: string
 {
-    use HasValues;
+    use ConValores;
 
     case Acuarela = 'acuarela';
     case Rotulador = 'rotulador';
@@ -14,7 +15,7 @@ enum Style: string
     case Papel = 'papel';
     case Lienzo = 'lienzo';
 
-    public function label(): string
+    public function etiqueta(): string
     {
         return match ($this) {
             self::Acuarela => 'Acuarela',
@@ -26,8 +27,8 @@ enum Style: string
         };
     }
 
-    // Tinte del papel de la galería cuando este estilo está seleccionado
-    public function background(): string
+    // Tinte del papel de la galería cuando esta técnica está seleccionada
+    public function fondo(): string
     {
         return match ($this) {
             self::Acuarela => 'bg-[#e6eef1]',
@@ -40,7 +41,7 @@ enum Style: string
     }
 
     // Clases del botón de filtro cuando está activo: un tono oscuro del mismo color que el tinte
-    public function buttonClasses(): string
+    public function clasesBoton(): string
     {
         return match ($this) {
             self::Acuarela => 'bg-[#2c5870] text-white hover:bg-[#21465a]',

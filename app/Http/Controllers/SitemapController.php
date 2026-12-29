@@ -3,14 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Galeria\Catalogo;
+use App\Galeria\Pagina;
 use Illuminate\Http\Response;
 
 class SitemapController extends Controller
 {
-    public function __invoke(Catalogo $catalogo): Response
+    public function sitemap(Catalogo $catalogo): Response
     {
         return response()
-            ->view('sitemap', ['obras' => $catalogo->todas()])
+            ->view('sitemap', ['obras' => $catalogo->todas(), 'paginas' => Pagina::todas()])
             ->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 

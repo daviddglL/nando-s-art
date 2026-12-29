@@ -10,11 +10,9 @@ const config = {
 
 const obra = (id, extra = {}) => ({
     id,
-    name: `Obra ${id}`,
-    description: 'Descripción',
-    height: 30,
-    width: 40,
-    category_label: 'Paisaje',
+    titulo: `Obra ${id}`,
+    medidas: '30 × 40 cm',
+    tema_texto: 'Paisaje',
     imagen_url: `/storage/obras/${id}.webp`,
     ...extra,
 });
@@ -24,8 +22,8 @@ let dom;
 beforeEach(() => {
     document.body.innerHTML = `
         <main id="galeria-main"></main>
-        <button class="filtro-estilo" data-style="acuarela"></button>
-        <button class="filtro-estilo" data-style="oleo"></button>
+        <button class="filtro-estilo" data-estilo="acuarela"></button>
+        <button class="filtro-estilo" data-estilo="oleo"></button>
         <div id="contenedor-muestras"></div>
         <button id="prev"></button><button id="next"></button>`;
     dom = {
@@ -94,7 +92,7 @@ describe('vista de la galería', () => {
     });
 
     it('enseña el precio o «Vendida» en la cartela', () => {
-        const obras = [obra(1, { available: true, precio_texto: '120,00 €' }), obra(2, { available: false, precio_texto: '90,00 €' })];
+        const obras = [obra(1, { vendida: false, precio_texto: '120,00 €' }), obra(2, { vendida: true, precio_texto: '90,00 €' })];
         render({ ...estadoInicial, estilo: 'acuarela', obras, indice: 0 }, dom, config);
 
         expect(dom.carrusel.querySelector('[data-posicion="0"]').textContent).toContain('120,00 €');
@@ -104,7 +102,7 @@ describe('vista de la galería', () => {
     });
 
     it('con «Todas» marca su botón y usa el papel neutro', () => {
-        document.body.insertAdjacentHTML('beforeend', '<button class="filtro-estilo" data-style=""></button>');
+        document.body.insertAdjacentHTML('beforeend', '<button class="filtro-estilo" data-estilo=""></button>');
         dom.botones = [...document.querySelectorAll('.filtro-estilo')];
         render({ ...estadoInicial, estilo: '' }, dom, { ...config, fondos: { ...config.fondos, '': 'bg-papel' } });
 
@@ -115,7 +113,7 @@ describe('vista de la galería', () => {
     });
 
     it('nunca interpreta como HTML el texto de una obra', () => {
-        const maliciosa = obra(1, { name: '<img src=x onerror=alert(1)>' });
+        const maliciosa = obra(1, { titulo: '<img src=x onerror=alert(1)>' });
         render({ ...estadoInicial, estilo: 'acuarela', obras: [maliciosa], indice: 0 }, dom, config);
 
         expect(dom.carrusel.querySelector('h3').textContent).toBe('<img src=x onerror=alert(1)>');

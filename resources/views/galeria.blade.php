@@ -1,39 +1,39 @@
 @extends('layouts.app')
-@use('App\Enums\Category')
-@use('App\Enums\Style')
+@use('App\Enums\Tecnica')
+@use('App\Enums\Tema')
 @section('title', "Galería de obras · Nando's Art")
 @section('description', 'Galería de Nando\'s Art: obras originales en acuarela, óleo, rotulador y más, ordenadas por estilo. Entra en cada una para ver la ficha y el precio.')
 
 @section('content')
 {{-- <section> y no <main>: el <main> ya lo pone el layout. El fondo cambia con el estilo (resources/js/galeria) --}}
-<section id="galeria-main" aria-labelledby="titulo-galeria" class="transition-colors duration-700 {{ $estilo?->background() ?? 'bg-papel' }}">
+<section id="galeria-main" aria-labelledby="titulo-galeria" class="transition-colors duration-700 {{ $tecnica?->fondo() ?? 'bg-papel' }}">
     <div class="contenedor pt-12 lg:pt-16 pb-4">
         <h1 id="titulo-galeria" class="titulo-pagina">Galería</h1>
 
         <!-- Estilos -->
         <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filtrar por estilo">
-            <button type="button" class="filtro-estilo btn btn-pequeno" aria-pressed="{{ $estilo ? 'false' : 'true' }}" data-style="">Todas</button>
-            @foreach(Style::cases() as $style)
+            <button type="button" class="filtro-estilo btn btn-pequeno" aria-pressed="{{ $tecnica ? 'false' : 'true' }}" data-estilo="">Todas</button>
+            @foreach (Tecnica::cases() as $opcion)
                 <button
                     type="button"
                     class="filtro-estilo btn btn-pequeno"
-                    aria-pressed="{{ $estilo === $style ? 'true' : 'false' }}"
-                    data-style="{{ $style->value }}"
+                    aria-pressed="{{ $tecnica === $opcion ? 'true' : 'false' }}"
+                    data-estilo="{{ $opcion->value }}"
                 >
-                    {{ $style->label() }}
+                    {{ $opcion->etiqueta() }}
                 </button>
             @endforeach
         </div>
 
         <!-- Tema y búsqueda: sin JavaScript, el formulario recarga la página con los filtros en la URL -->
         <form method="GET" action="{{ route('galeria') }}" class="mt-5 flex flex-wrap items-end gap-3" role="search">
-            <input type="hidden" name="estilo" value="{{ $estilo?->value }}">
+            <input type="hidden" name="estilo" value="{{ $tecnica?->value }}">
             <div class="w-full sm:w-auto">
                 <label for="filtro-categoria" class="etiqueta">Tema</label>
                 <select id="filtro-categoria" name="categoria" class="campo pr-10">
                     <option value="">Todos</option>
-                    @foreach(Category::cases() as $category)
-                        <option value="{{ $category->value }}" @selected($categoria === $category)>{{ $category->label() }}</option>
+                    @foreach (Tema::cases() as $opcion)
+                        <option value="{{ $opcion->value }}" @selected($tema === $opcion)>{{ $opcion->etiqueta() }}</option>
                     @endforeach
                 </select>
             </div>
@@ -66,14 +66,15 @@
 @endsection
 
 @section('scripts')
-{{-- Datos que necesita la galería; los colores salen del enum App\Enums\Style ('' = todas las obras) --}}
+{{-- Datos que necesita la galería; los colores salen del enum App\Enums\Tecnica ('' = todas las obras) --}}
 @php
     $config = [
-        'estiloInicial' => $estilo?->value ?? '',
-        'categoriaInicial' => $categoria?->value ?? '',
+        'api' => route('api.obras'),
+        'estiloInicial' => $tecnica?->value ?? '',
+        'categoriaInicial' => $tema?->value ?? '',
         'busquedaInicial' => $busqueda,
-        'fondos' => collect(Style::cases())->mapWithKeys(fn ($s) => [$s->value => $s->background()])->put('', 'bg-papel'),
-        'coloresBoton' => collect(Style::cases())->mapWithKeys(fn ($s) => [$s->value => $s->buttonClasses()])->put('', 'bg-tinta text-white hover:bg-acento'),
+        'fondos' => collect(Tecnica::cases())->mapWithKeys(fn ($t) => [$t->value => $t->fondo()])->put('', 'bg-papel'),
+        'coloresBoton' => collect(Tecnica::cases())->mapWithKeys(fn ($t) => [$t->value => $t->clasesBoton()])->put('', 'bg-tinta text-white hover:bg-acento'),
     ];
 @endphp
 <script type="application/json" id="galeria-config">@json($config)</script>

@@ -2,10 +2,16 @@
 
 /*
 |--------------------------------------------------------------------------
-| Textos de «Sobre mí» y «Contacto»
+| Páginas de texto: «Sobre mí», «Contacto» y las que se quieran añadir
 |--------------------------------------------------------------------------
 |
 | Se cambian aquí, sin panel. Los saltos de línea dobles (\n\n) separan párrafos.
+|
+| Cada bloque es una página: su nombre ('sobre-mi') es la dirección (/sobre-mi) y sale sola en el menú,
+| el pie y el sitemap, en este orden. Para añadir una, copia el bloque de «Sobre mí», cámbiale el nombre
+| (minúsculas y guiones) y los textos. Usa la vista genérica (resources/views/paginas/texto.blade.php)
+| salvo que se cree una propia con su nombre. En el servidor, después: `php artisan optimize`.
+| «sobre-mi» y «contacto» no se pueden quitar: la portada, el pie y el formulario los usan.
 | El primer párrafo de «Sobre mí» sale también en la portada.
 |
 | La foto de «Sobre mí» va en public/images/. Si se deja en null sale la de siempre (nandofoto-352.webp).
