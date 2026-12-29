@@ -4,7 +4,7 @@
 
 @section('content')
 <div class="flex flex-col items-center justify-center text-center min-h-[70vh] px-5 py-16">
-    <p class="font-display italic text-[9rem] leading-none text-acento/25 mb-2">{{ $codigo }}</p>
+    <p class="font-display font-extrabold text-[9rem] leading-none text-acento mb-4">{{ $codigo }}</p>
     <h1 class="titulo-seccion mb-3">{{ $titulo }}</h1>
     <p class="text-tinta-suave mb-8 max-w-md">{{ $mensaje }}</p>
     <div class="flex flex-wrap justify-center gap-4">

@@ -17,7 +17,7 @@ class PaginaController extends Controller
     // Desde la ficha de una obra se llega con ?obra=slug y el mensaje sale ya empezado
     public function contacto(Request $request, Catalogo $catalogo)
     {
-        $obra = $catalogo->buscar((string) $request->query('obra'));
+        $obra = $catalogo->buscar($this->textoDeLaUrl($request, 'obra'));
 
         return view('paginas.contacto', [
             'pagina' => Pagina::leer(Pagina::CONTACTO),

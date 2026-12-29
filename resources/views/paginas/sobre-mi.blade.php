@@ -21,21 +21,20 @@
 @endpush
 
 @section('content')
-<article class="contenedor py-16 md:py-24">
-    <div class="grid grid-cols-1 md:grid-cols-[minmax(0,22rem)_1fr] gap-12 md:gap-20 items-start">
-        <figure class="md:sticky md:top-28">
-            <div class="marco rotate-[-1.5deg]">
+<article class="contenedor py-12 lg:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-12 lg:gap-20 items-start">
+        <figure class="md:order-last max-w-md">
+            <div>
                 <img src="{{ $pagina->fotoUrl() ?? asset('images/nandofoto-352.webp') }}" alt="Fernando Delgado, el artista"
-                     width="352" height="440" class="w-full aspect-[4/5] object-cover">
+                     width="352" height="352" class="w-full aspect-square object-cover rounded-3xl sm:rounded-[2rem]">
             </div>
-            <figcaption class="mt-5 text-sm text-tinta-tenue text-center">Fernando Delgado · Nando's Art</figcaption>
+            <figcaption class="mt-3 text-tinta-suave">Fernando Delgado</figcaption>
         </figure>
 
         <div>
-            <p class="antetitulo">El artista</p>
-            <h1 class="titulo-pagina mt-3">{{ $pagina->titulo }}</h1>
+            <h1 class="titulo-pagina">{{ $pagina->titulo }}</h1>
             {{-- Texto plano: los saltos de línea se respetan y no se interpreta HTML --}}
-            <div class="mt-10 texto-largo whitespace-pre-line first-letter:float-left first-letter:font-display first-letter:text-7xl first-letter:leading-[0.8] first-letter:mr-3 first-letter:mt-1 first-letter:text-acento">{{ $pagina->contenido }}</div>
+            <div class="mt-10 max-w-3xl text-xl lg:text-2xl leading-relaxed whitespace-pre-line">{{ $pagina->contenido }}</div>
 
             <div class="mt-12 flex flex-wrap gap-3">
                 <a href="{{ route('galeria') }}" class="btn btn-primario">Ver la galería</a>

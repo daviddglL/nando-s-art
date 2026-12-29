@@ -101,3 +101,27 @@ test('desde la ficha de una obra el mensaje sale ya empezado', function () {
 
     $this->get('/contacto?obra=no-existe')->assertOk()->assertDontSee('me interesa la obra');
 });
+
+test('como mucho 10 mensajes por hora aunque se espacien', function () {
+    Notification::fake();
+
+    foreach (range(1, 10) as $i) {
+        $this->post('/contacto', mensajeValido())->assertRedirect();
+        $this->travel(61)->seconds();
+    }
+
+    $this->post('/contacto', mensajeValido())->assertTooManyRequests();
+});
+
+test('no se pueden colar cabeceras de correo ni enlaces disfrazados', function () {
+    config(['mail.default' => 'array']);
+
+    $this->post('/contacto', mensajeValido([
+        'nombre' => "Ana\r\nBcc: otra@example.com",
+        'mensaje' => 'Mira [esto](https://malo.example) <script>alert(1)</script>',
+    ]))->assertSessionHas('success');
+
+    $correo = app('mailer')->getSymfonyTransport()->messages()->last()->getOriginalMessage();
+    expect($correo->getBcc())->toBeEmpty()
+        ->and($correo->getHtmlBody())->not->toContain('href="https://malo.example"')->not->toContain('<script>');
+});

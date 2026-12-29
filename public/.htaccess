@@ -1,3 +1,8 @@
+# Los ficheros estáticos no pasan por Laravel: aquí llevan la cabecera que evita que el navegador adivine su tipo
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes
