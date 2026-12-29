@@ -39,7 +39,7 @@
         </div>
 
         {{-- Talleres: carrusel de uno en uno (resources/contenido/talleres.php, JS en resources/js/carrusel.js) --}}
-        @if (count($talleres) > 0)
+        @if ($talleres->isNotEmpty())
             <section class="mt-10 max-w-[36rem] overflow-hidden rounded-3xl bg-white text-tinta" aria-labelledby="titulo-talleres" aria-roledescription="carrusel" data-carrusel>
                 <h2 id="titulo-talleres" class="px-5 pt-5 pb-4 text-xl font-extrabold leading-none">Talleres y clases</h2>
 
@@ -48,17 +48,17 @@
                     class="relative flex overflow-x-auto snap-x snap-mandatory [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:-outline-offset-2">
                     @foreach ($talleres as $taller)
                         <li class="snap-center snap-always shrink-0 w-full grid grid-cols-[4.5rem_1fr] min-[360px]:grid-cols-[7rem_1fr] sm:grid-cols-[12rem_1fr] items-start gap-4 sm:gap-6 px-5"
-                            role="group" aria-roledescription="diapositiva" aria-label="{{ $loop->iteration }} de {{ $loop->count }}: {{ $taller['titulo'] }}">
-                            <img src="{{ asset('images/talleres/'.$taller['imagen']) }}" alt="{{ $taller['alt'] }}"
+                            role="group" aria-roledescription="diapositiva" aria-label="{{ $loop->iteration }} de {{ $loop->count }}: {{ $taller->titulo }}">
+                            <img src="{{ $taller->imagenUrl() }}" alt="{{ $taller->alt }}"
                                  width="640" height="640" loading="lazy" class="w-full aspect-[3/4] sm:aspect-square rounded-2xl object-cover">
                             <div>
-                                @if (! empty($taller['etiqueta']))
-                                    <p class="antetitulo">{{ $taller['etiqueta'] }}</p>
+                                @if ($taller->etiqueta)
+                                    <p class="antetitulo">{{ $taller->etiqueta }}</p>
                                 @endif
-                                <h3 class="mt-1 text-xl sm:text-2xl font-extrabold leading-[1.05]">{{ $taller['titulo'] }}</h3>
-                                <p class="mt-2.5 text-[0.9375rem] leading-snug text-tinta-suave">{{ $taller['texto'] }}</p>
-                                @if (! empty($taller['enlace']))
-                                    <p class="mt-2"><a href="{{ $taller['enlace'] }}" target="_blank" rel="noopener noreferrer" class="enlace text-[0.9375rem] pointer-coarse:inline-block pointer-coarse:py-2">Verlo en Instagram</a></p>
+                                <h3 class="mt-1 text-xl sm:text-2xl font-extrabold leading-[1.05]">{{ $taller->titulo }}</h3>
+                                <p class="mt-2.5 text-[0.9375rem] leading-snug text-tinta-suave">{{ $taller->texto }}</p>
+                                @if ($taller->enlace)
+                                    <p class="mt-2"><a href="{{ $taller->enlace }}" target="_blank" rel="noopener noreferrer" class="enlace text-[0.9375rem] pointer-coarse:inline-block pointer-coarse:py-2">Verlo en Instagram</a></p>
                                 @endif
                             </div>
                         </li>
@@ -71,7 +71,7 @@
                         <button type="button" class="btn btn-secundario size-11 min-h-11 p-0" data-carrusel-anterior aria-label="Taller anterior"><span aria-hidden="true">←</span></button>
                         <div class="hidden sm:flex mx-1.5">
                             @foreach ($talleres as $taller)
-                                <button type="button" data-carrusel-punto aria-label="Ver {{ $taller['titulo'] }}" class="group grid place-items-center h-11 w-6">
+                                <button type="button" data-carrusel-punto aria-label="Ver {{ $taller->titulo }}" class="group grid place-items-center h-11 w-6">
                                     <span class="block size-1.5 rounded-full bg-tinta/35 transition-all duration-300 group-hover:bg-tinta group-aria-[current=true]:w-5 group-aria-[current=true]:bg-acento"></span>
                                 </button>
                             @endforeach
@@ -96,12 +96,12 @@
         <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12 lg:gap-x-10">
             @foreach ($destacadas as $obra)
                 <li @class(['sm:col-span-2 lg:row-span-2' => $loop->first && $destacadas->count() > 2])>
-                    <a href="{{ route('obras.show', $obra->slug) }}" class="group block">
+                    <a href="{{ $obra->url() }}" class="group block">
                         <div class="overflow-hidden rounded-3xl bg-white/10">
-                            <img src="{{ $obra->imagenUrl() }}" @if ($obra->srcset()) srcset="{{ $obra->srcset() }}" sizes="(min-width: 1024px) {{ $loop->first ? '850px' : '420px' }}, 92vw" @endif alt="{{ $obra->name }}" loading="lazy" class="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-[1.03]">
+                            <img src="{{ $obra->imagenUrl() }}" @if ($obra->srcset()) srcset="{{ $obra->srcset() }}" sizes="(min-width: 1024px) {{ $loop->first ? '850px' : '420px' }}, 92vw" @endif alt="{{ $obra->titulo }}" loading="lazy" class="w-full aspect-[4/3] object-cover transition duration-700 group-hover:scale-[1.03]">
                         </div>
-                        <span class="mt-4 block font-display font-bold text-xl lg:text-2xl leading-tight group-hover:text-acento-claro transition">{{ $obra->name }}</span>
-                        <span class="mt-1 block text-white/75">{{ $obra->style->label() }}, {{ $obra->height }} × {{ $obra->width }} cm. {{ $obra->available ? $obra->precioTexto() : 'Vendida' }}</span>
+                        <span class="mt-4 block font-display font-bold text-xl lg:text-2xl leading-tight group-hover:text-acento-claro transition">{{ $obra->titulo }}</span>
+                        <span class="mt-1 block text-white/75">{{ $obra->tecnica->etiqueta() }}, {{ $obra->medidas() }}. {{ $obra->vendida ? 'Vendida' : $obra->precioTexto() }}</span>
                     </a>
                 </li>
             @endforeach
@@ -146,7 +146,7 @@
         <img src="{{ $sobreMi->fotoUrl() ?? asset('images/nandofoto-352.webp') }}" alt="Fernando Delgado, el artista"
              width="352" height="352" loading="lazy" class="size-28 lg:size-32 rounded-full object-cover">
         <h2 id="titulo-artista" class="titulo-seccion text-white mt-6">{{ $sobreMi->titulo }}</h2>
-        <p class="mt-6 text-xl lg:text-2xl leading-snug whitespace-pre-line">{{ $presentacion }}</p>
+        <p class="mt-6 text-xl lg:text-2xl leading-snug whitespace-pre-line">{{ $sobreMi->primerParrafo() }}</p>
         <a href="{{ route('paginas.sobre-mi') }}" class="btn btn-acento mt-8">Seguir leyendo</a>
     </div>
 </section>

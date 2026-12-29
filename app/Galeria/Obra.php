@@ -2,37 +2,34 @@
 
 namespace App\Galeria;
 
-use App\Enums\Category;
-use App\Enums\Style;
+use App\Enums\Tecnica;
+use App\Enums\Tema;
 use Illuminate\Support\Collection;
 use InvalidArgumentException;
 
-/**
- * Una obra de la galería, tal como está escrita en resources/contenido/obras.php.
- * Los nombres de las propiedades son los mismos que tenía antes el modelo (name, style...),
- * así las vistas y la API que lee la galería no cambian.
- */
+// Una obra de la galería, tal como está escrita en resources/contenido/obras.php
 final class Obra
 {
     use TieneImagen;
 
+    private const OBLIGATORIOS = ['slug', 'titulo', 'descripcion', 'tecnica', 'tema', 'alto', 'ancho', 'imagen'];
+
     /**
-     * @param  Collection<int, Foto>  $imagenes
+     * @param  Collection<int, Foto>  $imagenes  fotos adicionales (detalles, otros ángulos)
      */
     public function __construct(
-        public readonly int $id,
         public readonly string $slug,
-        public readonly string $name,
-        public readonly string $description,
-        public readonly Style $style,
-        public readonly Category $category,
-        public readonly float $height,
-        public readonly float $width,
+        public readonly string $titulo,
+        public readonly string $descripcion,
+        public readonly Tecnica $tecnica,
+        public readonly Tema $tema,
+        public readonly float $alto,
+        public readonly float $ancho,
         public readonly string $imagen,
-        public readonly ?int $year = null,
-        public readonly ?float $price = null,
-        public readonly bool $available = true,
-        public readonly bool $featured = false,
+        public readonly ?int $anio = null,
+        public readonly ?float $precio = null,
+        public readonly bool $vendida = false,
+        public readonly bool $destacada = false,
         public readonly Collection $imagenes = new Collection,
     ) {}
 
@@ -42,36 +39,31 @@ final class Obra
      *
      * @param  array<string, mixed>  $datos
      */
-    public static function desdeArray(int $id, array $datos): self
+    public static function desdeArray(array $datos): self
     {
-        $nombre = $datos['titulo'] ?? $datos['slug'] ?? "número {$id}";
-        $falta = fn (string $campo) => new InvalidArgumentException("A la obra «{$nombre}» le falta el campo «{$campo}» en resources/contenido/obras.php");
+        $nombre = $datos['titulo'] ?? $datos['slug'] ?? 'sin título';
 
-        foreach (['slug', 'titulo', 'descripcion', 'tecnica', 'tema', 'alto', 'ancho', 'imagen'] as $campo) {
+        foreach (self::OBLIGATORIOS as $campo) {
             if (! isset($datos[$campo]) || $datos[$campo] === '') {
-                throw $falta($campo);
+                throw new InvalidArgumentException("A la obra «{$nombre}» le falta el campo «{$campo}» en resources/contenido/obras.php");
             }
         }
 
-        $style = Style::tryFrom((string) $datos['tecnica'])
-            ?? throw new InvalidArgumentException("La técnica «{$datos['tecnica']}» de la obra «{$nombre}» no existe. Valen: ".implode(', ', Style::values()));
-        $category = Category::tryFrom((string) $datos['tema'])
-            ?? throw new InvalidArgumentException("El tema «{$datos['tema']}» de la obra «{$nombre}» no existe. Valen: ".implode(', ', Category::values()));
-
         return new self(
-            id: $id,
             slug: (string) $datos['slug'],
-            name: (string) $datos['titulo'],
-            description: (string) $datos['descripcion'],
-            style: $style,
-            category: $category,
-            height: (float) $datos['alto'],
-            width: (float) $datos['ancho'],
+            titulo: (string) $datos['titulo'],
+            descripcion: (string) $datos['descripcion'],
+            tecnica: Tecnica::tryFrom((string) $datos['tecnica'])
+                ?? throw new InvalidArgumentException("La técnica «{$datos['tecnica']}» de la obra «{$nombre}» no existe. Valen: ".implode(', ', Tecnica::valores())),
+            tema: Tema::tryFrom((string) $datos['tema'])
+                ?? throw new InvalidArgumentException("El tema «{$datos['tema']}» de la obra «{$nombre}» no existe. Valen: ".implode(', ', Tema::valores())),
+            alto: (float) $datos['alto'],
+            ancho: (float) $datos['ancho'],
             imagen: (string) $datos['imagen'],
-            year: isset($datos['año']) ? (int) $datos['año'] : null,
-            price: isset($datos['precio']) ? (float) $datos['precio'] : null,
-            available: ! ($datos['vendida'] ?? false),
-            featured: (bool) ($datos['destacada'] ?? false),
+            anio: isset($datos['año']) ? (int) $datos['año'] : null,
+            precio: isset($datos['precio']) ? (float) $datos['precio'] : null,
+            vendida: (bool) ($datos['vendida'] ?? false),
+            destacada: (bool) ($datos['destacada'] ?? false),
             imagenes: collect($datos['imagenes'] ?? [])->map(fn ($imagen) => new Foto((string) $imagen))->values(),
         );
     }
@@ -81,11 +73,32 @@ final class Obra
         return route('obras.show', $this->slug);
     }
 
+    /**
+     * La foto principal y después las adicionales, en el orden del fichero.
+     *
+     * @return Collection<int, Obra|Foto>
+     */
+    public function todasLasFotos(): Collection
+    {
+        /** @var Collection<int, Obra|Foto> $fotos */
+        $fotos = collect([$this])->concat($this->imagenes);
+
+        return $fotos;
+    }
+
+    // «30 × 40 cm», sin ceros de más («29,7 × 42 cm»)
+    public function medidas(): string
+    {
+        $cm = fn (float $valor) => str_replace('.', ',', (string) $valor);
+
+        return "{$cm($this->alto)} × {$cm($this->ancho)} cm";
+    }
+
     public function precioTexto(): string
     {
-        return $this->price === null
+        return $this->precio === null
             ? 'Precio a consultar'
-            : number_format($this->price, 2, ',', '.').' €';
+            : number_format($this->precio, 2, ',', '.').' €';
     }
 
     // Fecha del fichero de la foto: el sitemap la usa como «última modificación»
@@ -95,34 +108,24 @@ final class Obra
     }
 
     /**
-     * Forma estable de la obra para la galería (la que lee resources/js/galeria).
+     * Lo que la galería (resources/js/galeria) recibe de cada obra por la API.
      *
      * @return array<string, mixed>
      */
     public function paraApi(): array
     {
         return [
-            'id' => $this->id,
             'slug' => $this->slug,
-            'name' => $this->name,
-            'description' => $this->description,
-            'year' => $this->year,
-            'price' => $this->price,
+            'titulo' => $this->titulo,
+            'tecnica' => $this->tecnica->value,
+            'tecnica_texto' => $this->tecnica->etiqueta(),
+            'tema' => $this->tema->value,
+            'tema_texto' => $this->tema->etiqueta(),
+            'medidas' => $this->medidas(),
             'precio_texto' => $this->precioTexto(),
-            'available' => $this->available,
-            'featured' => $this->featured,
-            'height' => $this->height,
-            'width' => $this->width,
-            'style' => $this->style->value,
-            'style_label' => $this->style->label(),
-            'category' => $this->category->value,
-            'category_label' => $this->category->label(),
+            'vendida' => $this->vendida,
             'imagen_url' => $this->imagenUrl(),
             'srcset' => $this->srcset(),
-            'imagenes' => $this->imagenes->map(fn (Foto $foto) => [
-                'imagen_url' => $foto->imagenUrl(),
-                'srcset' => $foto->srcset(),
-            ])->all(),
             'url' => $this->url(),
         ];
     }

@@ -23,9 +23,12 @@ Los estilos no vienen de un CDN: si no se ejecuta `npm run build` (o `npm run de
 Todo está en `resources/contenido/`:
 
 - **`obras.php`**: la lista de obras (título, descripción, técnica, tema, medidas, año, precio, vendida, destacada y fotos). Salen en la galería en el mismo orden. Las destacadas (como mucho 6) salen en la portada. Al principio del fichero se explica cada campo.
-- **`paginas.php`**: los textos de «Sobre mí» y «Contacto» (email, teléfono, Instagram y ubicación). El primer párrafo de «Sobre mí» sale también en la portada.
+- **`paginas.php`**: las páginas de texto. Cada bloque es una página con su propia dirección (`'sobre-mi'` → `/sobre-mi`) que sale sola en el menú, el pie y el sitemap. Para añadir una basta con copiar un bloque y cambiarle el nombre. «Contacto» lleva además email, teléfono, Instagram y ubicación, y el primer párrafo de «Sobre mí» sale en la portada.
+- **`talleres.php`**: el carrusel «Talleres y clases» de la portada. Con `'hasta' => '2027-01-23'` un taller deja de salir solo cuando pasa la fecha.
 
-Las fotos de las obras van en `public/obras/` y la foto de «Sobre mí» en `public/images/`.
+Las fotos de las obras van en `public/obras/`, las de los talleres en `public/images/talleres/` y la de «Sobre mí» en `public/images/`.
+
+Para añadir una técnica o un tema nuevos (además de usarlos en `obras.php`) se añade un caso en `app/Enums/Tecnica.php` o `app/Enums/Tema.php`: los filtros de la galería y la API salen de ahí.
 
 Después de tocar estos ficheros, `php artisan test` comprueba que todo está bien escrito (que las técnicas existen, que las fotos están, que no hay dos obras con el mismo slug…).
 
@@ -36,6 +39,20 @@ php artisan obras:miniaturas
 ```
 
 Crea versiones WebP de 400, 800 y 1600 px de cada foto en `public/obras/miniaturas/`, para que el móvil descargue la pequeña. Es opcional: sin miniaturas se usa la foto tal cual.
+
+## Cómo está organizado el código
+
+| Dónde | Qué hay |
+| --- | --- |
+| `resources/contenido/` | Los datos: obras, páginas y talleres (ver arriba). |
+| `app/Galeria/` | Las clases que leen esos datos y los comprueban: `Catalogo` y `Obra` (obras), `Pagina`, `Taller`, `Menu` y `Contenido` (lee los ficheros). |
+| `app/Enums/` | Las técnicas y los temas, con sus nombres y colores. |
+| `app/Http/Controllers/` | Un controlador por página: portada, galería (y su API), ficha de obra, páginas de texto, contacto, sitemap y frase del día. |
+| `resources/views/` | Las plantillas Blade. `paginas/texto.blade.php` sirve para cualquier página que no tenga la suya. |
+| `resources/js/galeria/` | La galería en arquitectura MVI: intents → reducer → estado → vista, y los efectos que piden las obras a `/api/obras`. |
+| `resources/js/` | El resto del JS: menú, carrusel de talleres, visor, Gmail y frase del día. |
+
+La galería y su API usan los mismos parámetros en la URL (`?estilo=oleo&categoria=retrato&q=gato`), así que un filtro se puede compartir y la API se puede probar en el navegador. El navegador guarda la respuesta de la API cinco minutos y el sitemap una hora.
 
 ## Formulario de contacto
 
@@ -88,7 +105,7 @@ php artisan down
 git pull
 composer install --no-dev --optimize-autoloader
 npm ci && npm run build
-php artisan optimize               # cachea config, rutas, vistas y eventos
+php artisan optimize               # cachea config, rutas (una por página de paginas.php), vistas y eventos
 php artisan up
 ```
 

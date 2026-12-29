@@ -1,9 +1,9 @@
 // Estado (Model) de la galería: un único objeto que el reducer sustituye por otro nuevo.
 export const estadoInicial = Object.freeze({
-    estilo: null, // estilo seleccionado (valor de App\Enums\Style); '' = todos
-    categoria: '', // tema (valor de App\Enums\Category); '' = todos
+    estilo: null, // técnica seleccionada (valor de App\Enums\Tecnica); '' = todas
+    categoria: '', // tema (valor de App\Enums\Tema); '' = todos
     busqueda: '', // texto buscado en el nombre y la descripción; '' = sin buscar
-    obras: [], // obras del estilo, tal como las da ProductResource
+    obras: [], // obras que cumplen los filtros, tal como las da la API (Obra::paraApi)
     indice: 0, // obra que está en el centro del carrusel
     cargando: false,
     error: null,
@@ -12,17 +12,9 @@ export const estadoInicial = Object.freeze({
 // Los filtros de un estado en forma de texto: sirve para saber si una respuesta de la API sigue valiendo
 export const claveFiltros = ({ estilo, categoria, busqueda }) => JSON.stringify([estilo, categoria, busqueda]);
 
-// Parámetros de la API (/api/products?style=…&category=…&q=…), sin los filtros vacíos (sin estilo = todas)
-export function parametrosApi({ estilo, categoria, busqueda }) {
-    const parametros = new URLSearchParams();
-    if (estilo) parametros.set('style', estilo);
-    if (categoria) parametros.set('category', categoria);
-    if (busqueda) parametros.set('q', busqueda);
-    return parametros.toString();
-}
-
-// Parámetros de la URL de la página (/galeria?estilo=…&categoria=…&q=…), para compartir el filtro
-export function parametrosUrl({ estilo, categoria, busqueda }) {
+// Filtros en forma de parámetros (?estilo=…&categoria=…&q=…), sin los vacíos (sin estilo = todas).
+// Son los mismos en la URL de la página (para compartir el filtro) y en la API (/api/obras)
+export function parametros({ estilo, categoria, busqueda }) {
     const parametros = new URLSearchParams();
     if (estilo) parametros.set('estilo', estilo);
     if (categoria) parametros.set('categoria', categoria);

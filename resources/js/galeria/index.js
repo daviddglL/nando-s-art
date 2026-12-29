@@ -1,7 +1,7 @@
 import { crearEfectos } from './effects.js';
 import { anteriorObra, buscar, seleccionarCategoria, seleccionarEstilo, siguienteObra } from './intents.js';
 import { reducer } from './reducer.js';
-import { estadoInicial, parametrosUrl } from './state.js';
+import { estadoInicial, parametros } from './state.js';
 import { crearStore } from './store.js';
 import { escucharSwipe } from './swipe.js';
 import { render } from './view.js';
@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const main = document.getElementById('galeria-main');
     if (!main) return;
 
-    // Colores y filtros iniciales (los de la URL): salen de GaleriaController y del enum App\Enums\Style
+    // Dirección de la API, colores y filtros iniciales (los de la URL): salen de GaleriaController y del enum App\Enums\Tecnica
     const config = JSON.parse(document.getElementById('galeria-config').textContent);
 
     const dom = {
@@ -25,18 +25,18 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     const inicial = { ...estadoInicial, categoria: config.categoriaInicial ?? '', busqueda: config.busquedaInicial ?? '' };
-    const store = crearStore(reducer, inicial, crearEfectos());
+    const store = crearStore(reducer, inicial, crearEfectos(fetch, config.api));
     store.subscribe((estado) => render(estado, dom, config));
 
     // La URL guarda los filtros (/galeria?estilo=oleo&categoria=retrato) para compartirla o recargar sin perderlos
     store.subscribe((estado) => {
-        const query = parametrosUrl(estado);
+        const query = parametros(estado);
         const url = query ? `${location.pathname}?${query}` : location.pathname;
         if (url !== location.pathname + location.search) history.replaceState(null, '', url);
     });
 
     dom.botones.forEach((boton) => {
-        boton.addEventListener('click', () => store.dispatch(seleccionarEstilo(boton.dataset.style)));
+        boton.addEventListener('click', () => store.dispatch(seleccionarEstilo(boton.dataset.estilo)));
     });
     dom.categoria.addEventListener('change', () => store.dispatch(seleccionarCategoria(dom.categoria.value)));
 

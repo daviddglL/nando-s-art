@@ -23,9 +23,6 @@ const crearElemento = (etiqueta, clases, texto) => {
     return el;
 };
 
-// Medidas sin ceros de más: 30 x 40 cm, 29,7 x 42 cm
-const medida = (valor) => String(Number(valor)).replace('.', ',');
-
 export function crearTarjeta({ obra, posicion }) {
     const central = posicion === 0;
     const tarjeta = crearElemento(
@@ -44,22 +41,22 @@ export function crearTarjeta({ obra, posicion }) {
         imagen.setAttribute('srcset', obra.srcset);
         imagen.setAttribute('sizes', '(min-width: 640px) min(62vw, 736px), 88vw');
     }
-    imagen.alt = obra.name;
+    imagen.alt = obra.titulo;
     imagen.loading = 'lazy';
     imagen.className = 'w-full aspect-[4/3] object-contain';
     marco.append(imagen);
 
     // Cartela: título, técnica y tema, medidas y precio (o «Vendida»)
     const cartela = crearElemento('div', 'mt-5');
-    const detalles = [obra.style_label, obra.category_label].filter(Boolean).join(', ');
+    const detalles = [obra.tecnica_texto, obra.tema_texto].filter(Boolean).join(', ');
     cartela.append(
-        crearElemento('h3', 'font-display font-extrabold text-3xl lg:text-4xl leading-none text-tinta', obra.name),
+        crearElemento('h3', 'font-display font-extrabold text-3xl lg:text-4xl leading-none text-tinta', obra.titulo),
         crearElemento('p', 'mt-3 text-tinta-suave', detalles),
-        crearElemento('p', 'text-tinta-suave', `${medida(obra.height)} × ${medida(obra.width)} cm`),
+        crearElemento('p', 'text-tinta-suave', obra.medidas),
     );
 
     const pie = crearElemento('div', 'mt-4 flex items-center justify-between gap-3');
-    if (obra.available === false) {
+    if (obra.vendida) {
         pie.append(crearElemento('span', 'chip chip-vendida', 'Vendida'));
     } else {
         pie.append(crearElemento('span', 'font-semibold text-tinta', obra.precio_texto ?? ''));
@@ -69,7 +66,7 @@ export function crearTarjeta({ obra, posicion }) {
     if (obra.url) {
         const enlace = crearElemento('a', 'enlace', 'Ver obra');
         enlace.href = obra.url;
-        enlace.setAttribute('aria-label', `Ver la ficha de ${obra.name}`);
+        enlace.setAttribute('aria-label', `Ver la ficha de ${obra.titulo}`);
         if (!central) enlace.tabIndex = -1;
         pie.append(enlace);
     }
@@ -84,7 +81,7 @@ export function render(estado, dom, config) {
     dom.main.className = `${CLASES_MAIN} ${config.fondos[estado.estilo ?? ''] ?? 'bg-papel'}`;
 
     dom.botones.forEach((boton) => {
-        const activo = boton.dataset.style === (estado.estilo ?? '');
+        const activo = boton.dataset.estilo === (estado.estilo ?? '');
         boton.className = `${CLASES_BOTON} ${activo ? (config.coloresBoton[estado.estilo ?? ''] ?? '') : BOTON_INACTIVO}`;
         boton.setAttribute('aria-pressed', String(activo));
     });

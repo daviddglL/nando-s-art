@@ -5,23 +5,22 @@ namespace App\Http\Controllers;
 use App\Galeria\Catalogo;
 use App\Galeria\Pagina;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
-// Páginas de texto (resources/contenido/paginas.php)
+// Páginas de texto de resources/contenido/paginas.php. Cada una usa resources/views/paginas/{slug}.blade.php
+// si existe y, si no, la vista genérica paginas/texto.blade.php
 class PaginaController extends Controller
 {
-    public function sobreMi()
+    public function __invoke(Request $request, Catalogo $catalogo, string $pagina): View
     {
-        return view('paginas.sobre-mi', ['pagina' => Pagina::leer(Pagina::SOBRE_MI)]);
-    }
+        $datos = ['pagina' => Pagina::leer($pagina)];
 
-    // Desde la ficha de una obra se llega con ?obra=slug y el mensaje sale ya empezado
-    public function contacto(Request $request, Catalogo $catalogo)
-    {
-        $obra = $catalogo->buscar($this->textoDeLaUrl($request, 'obra'));
+        // Desde la ficha de una obra se llega a Contacto con ?obra=slug y el mensaje sale ya empezado
+        if ($pagina === Pagina::CONTACTO) {
+            $obra = $catalogo->buscar($this->textoDeLaUrl($request, 'obra'));
+            $datos['mensajeInicial'] = $obra ? "Hola, me interesa la obra «{$obra->titulo}». " : '';
+        }
 
-        return view('paginas.contacto', [
-            'pagina' => Pagina::leer(Pagina::CONTACTO),
-            'mensajeInicial' => $obra ? "Hola, me interesa la obra «{$obra->name}». " : '',
-        ]);
+        return view($datos['pagina']->vista(), $datos);
     }
 }

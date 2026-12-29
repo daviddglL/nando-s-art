@@ -2,10 +2,10 @@
 
 namespace App\Enums;
 
-// Tema de una obra
-enum Category: string
+// Tema de una obra ('tema' en resources/contenido/obras.php). Para añadir uno basta con un caso nuevo aquí
+enum Tema: string
 {
-    use HasValues;
+    use ConValores;
 
     case Retrato = 'retrato';
     case Paisaje = 'paisaje';
@@ -13,7 +13,7 @@ enum Category: string
     case Urbano = 'urbano';
     case Otro = 'otro';
 
-    public function label(): string
+    public function etiqueta(): string
     {
         return match ($this) {
             self::Retrato => 'Retrato',

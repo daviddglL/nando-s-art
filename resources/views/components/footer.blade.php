@@ -1,7 +1,4 @@
-@php
-    // Los datos de contacto salen de resources/contenido/paginas.php
-    $contacto = \App\Galeria\Pagina::leer(\App\Galeria\Pagina::CONTACTO);
-@endphp
+{{-- $menu y $contacto los pone AppServiceProvider (resources/contenido/paginas.php) --}}
 <footer class="bg-noche text-white/75 rounded-t-[1.75rem] sm:rounded-t-[2.5rem]">
     <div class="contenedor py-16 lg:py-24 grid gap-12 md:grid-cols-[2fr_1fr_1fr]">
         <div>
@@ -12,9 +9,9 @@
         <div>
             <h2 class="text-base font-semibold tracking-normal text-white mb-4 [font-stretch:100%]">La web</h2>
             <ul class="space-y-2 pointer-coarse:space-y-0">
-                <li><a href="{{ route('galeria') }}" class="hover:text-white pointer-coarse:inline-block pointer-coarse:py-2.5">Galería</a></li>
-                <li><a href="{{ route('paginas.sobre-mi') }}" class="hover:text-white pointer-coarse:inline-block pointer-coarse:py-2.5">Sobre mí</a></li>
-                <li><a href="{{ route('paginas.contacto') }}" class="hover:text-white pointer-coarse:inline-block pointer-coarse:py-2.5">Contacto</a></li>
+                @foreach ($menu as $enlace)
+                    <li><a href="{{ route($enlace['ruta']) }}" class="hover:text-white pointer-coarse:inline-block pointer-coarse:py-2.5">{{ $enlace['texto'] }}</a></li>
+                @endforeach
             </ul>
         </div>
 

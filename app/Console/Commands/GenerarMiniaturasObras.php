@@ -28,11 +28,11 @@ class GenerarMiniaturasObras extends Command
         }
 
         foreach ($catalogo->todas() as $obra) {
-            foreach (collect([$obra])->concat($obra->imagenes) as $foto) {
+            foreach ($obra->todasLasFotos() as $foto) {
                 $anchos = $this->generar($foto);
                 $anchos
-                    ? $this->line("{$obra->name} ({$foto->imagen}): ".implode(', ', $anchos).' px')
-                    : $this->warn("{$obra->name}: no se puede abrir public/obras/{$foto->imagen}");
+                    ? $this->line("{$obra->titulo} ({$foto->imagen}): ".implode(', ', $anchos).' px')
+                    : $this->warn("{$obra->titulo}: no se puede abrir public/obras/{$foto->imagen}");
             }
         }
 

@@ -2,15 +2,15 @@
 
 namespace App\Galeria;
 
-use App\Enums\Category;
-use App\Enums\Style;
+use App\Enums\Tecnica;
+use App\Enums\Tema;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 /**
  * Las obras de la galería, leídas de resources/contenido/obras.php (sin base de datos).
- * Se registra como singleton: el fichero se lee una vez por petición.
+ * Se registra como singleton (AppServiceProvider): el fichero se lee una vez por petición.
  */
 class Catalogo
 {
@@ -19,6 +19,9 @@ class Catalogo
 
     /** @var Collection<int, Obra>|null */
     private ?Collection $obras = null;
+
+    /** @var Collection<string, Obra>|null las mismas, por slug (buscar una no recorre la lista) */
+    private ?Collection $porSlug = null;
 
     public function __construct(private readonly string $fichero) {}
 
@@ -33,24 +36,23 @@ class Catalogo
             return $this->obras;
         }
 
-        $datos = require $this->fichero;
-        if (! is_array($datos)) {
-            throw new InvalidArgumentException("{$this->fichero} tiene que devolver una lista de obras");
-        }
-
-        $obras = collect(array_values($datos))->map(fn (array $obra, int $i) => Obra::desdeArray($i + 1, $obra));
+        $obras = collect(array_values(Contenido::leer($this->fichero)))->map(fn (array $obra) => Obra::desdeArray($obra));
 
         $repetidos = $obras->countBy('slug')->filter(fn (int $veces) => $veces > 1)->keys();
         if ($repetidos->isNotEmpty()) {
             throw new InvalidArgumentException('Hay obras con el mismo slug: '.$repetidos->implode(', '));
         }
 
+        $this->porSlug = $obras->keyBy('slug');
+
         return $this->obras = $obras;
     }
 
     public function buscar(string $slug): ?Obra
     {
-        return $this->todas()->firstWhere('slug', $slug);
+        $this->todas();
+
+        return $this->porSlug?->get($slug);
     }
 
     /**
@@ -60,7 +62,7 @@ class Catalogo
      */
     public function destacadas(): Collection
     {
-        return $this->todas()->where('featured', true)->take(self::MAX_DESTACADAS)->values();
+        return $this->todas()->where('destacada', true)->take(self::MAX_DESTACADAS)->values();
     }
 
     /**
@@ -71,7 +73,7 @@ class Catalogo
     public function relacionadas(Obra $obra, int $cuantas = 4): Collection
     {
         return $this->todas()
-            ->filter(fn (Obra $otra) => $otra->style === $obra->style && $otra->slug !== $obra->slug)
+            ->filter(fn (Obra $otra) => $otra->tecnica === $obra->tecnica && $otra->slug !== $obra->slug)
             ->take($cuantas)
             ->values();
     }
@@ -81,16 +83,21 @@ class Catalogo
      *
      * @return Collection<int, Obra>
      */
-    public function filtrar(?Style $style = null, ?Category $category = null, string $busqueda = ''): Collection
+    public function filtrar(?Tecnica $tecnica = null, ?Tema $tema = null, string $busqueda = ''): Collection
     {
-        $texto = Str::lower(Str::ascii(trim($busqueda)));
+        $texto = self::normalizar($busqueda);
 
         return $this->todas()
-            ->when($style, fn (Collection $obras) => $obras->where('style', $style))
-            ->when($category, fn (Collection $obras) => $obras->where('category', $category))
+            ->when($tecnica, fn (Collection $obras) => $obras->where('tecnica', $tecnica))
+            ->when($tema, fn (Collection $obras) => $obras->where('tema', $tema))
             ->when($texto !== '', fn (Collection $obras) => $obras->filter(
-                fn (Obra $obra) => Str::contains(Str::lower(Str::ascii($obra->name.' '.$obra->description)), $texto),
+                fn (Obra $obra) => str_contains(self::normalizar($obra->titulo.' '.$obra->descripcion), $texto),
             ))
             ->values();
+    }
+
+    private static function normalizar(string $texto): string
+    {
+        return Str::lower(Str::ascii(trim($texto)));
     }
 }
