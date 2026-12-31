@@ -1,6 +1,6 @@
 import { expect, test } from './base.js';
 
-const PAGINAS = ['/', '/galeria', '/obras/casa-en-la-isla', '/sobre-mi', '/contacto'];
+const PAGINAS = ['/', '/galeria', '/obras/casa-en-la-isla', '/clases', '/sorteo', '/sobre-mi', '/contacto'];
 
 for (const ruta of PAGINAS) {
     test(`${ruta} carga entera, sin errores y sin salirse por los lados`, async ({ page }) => {
@@ -34,7 +34,7 @@ test('una dirección que no existe enseña la página de error', async ({ page }
 
 test('el menú lleva a cada página', async ({ page, isMobile }) => {
     await page.goto('/');
-    for (const [nombre, ruta] of [['Galería', '/galeria'], ['Sobre mí', '/sobre-mi'], ['Contacto', '/contacto'], ['Inicio', '/']]) {
+    for (const [nombre, ruta] of [['Galería', '/galeria'], ['Clases', '/clases'], ['Sorteo', '/sorteo'], ['Sobre mí', '/sobre-mi'], ['Contacto', '/contacto'], ['Inicio', '/']]) {
         if (isMobile) await page.getByRole('button', { name: 'Abrir menú' }).click();
         await page.locator('#menu-principal').getByRole('link', { name: nombre, exact: true }).click();
         await expect(page).toHaveURL((url) => url.pathname === ruta);

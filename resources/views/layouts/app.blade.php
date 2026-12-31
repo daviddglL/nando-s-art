@@ -31,11 +31,11 @@
         <nav class="contenedor flex flex-wrap items-center justify-between gap-y-3 py-4" aria-label="Principal">
             <a href="{{ route('landing') }}" class="group flex items-baseline gap-2" aria-label="Nando's Art, inicio">
                 <span class="font-display text-2xl font-semibold italic tracking-tight">Nando's Art</span>
-                <span class="hidden lg:inline text-[11px] font-semibold tracking-[0.25em] uppercase text-tinta-tenue group-hover:text-acento transition">Fernando Delgado</span>
+                <span class="hidden xl:inline text-[11px] font-semibold tracking-[0.25em] uppercase text-tinta-tenue group-hover:text-acento transition">Fernando Delgado</span>
             </a>
 
             {{-- En móvil el menú se pliega; lo abre resources/js/menu.js --}}
-            <button type="button" class="md:hidden -mr-2 p-2 rounded-full text-tinta hover:bg-papel-oscuro"
+            <button type="button" class="lg:hidden -mr-2 p-2 rounded-full text-tinta hover:bg-papel-oscuro"
                     data-menu-boton aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h10"/>
@@ -43,15 +43,15 @@
             </button>
 
             <ul id="menu-principal"
-                class="hidden w-full md:w-auto md:flex md:flex-row md:gap-8 md:items-center border-t border-linea md:border-0 pt-2 pb-1 md:p-0">
-                {{-- $menu: App\Galeria\Menu (Inicio, Galería y las páginas de resources/contenido/paginas.php) --}}
+                class="hidden w-full lg:w-auto lg:flex lg:flex-row lg:gap-7 lg:items-center border-t border-linea lg:border-0 pt-2 pb-1 lg:p-0">
+                {{-- $menu: App\Galeria\Menu (Inicio, Galería, Clases, Sorteo y las páginas de resources/contenido/paginas.php) --}}
                 @foreach ($menu as $enlace)
-                    <li class="border-b border-linea/60 md:border-0">
-                        <a href="{{ route($enlace['ruta']) }}" class="nav-enlace block py-3 text-base md:inline md:py-1 md:text-sm" @if (request()->routeIs(...$enlace['activa'])) aria-current="page" @endif>{{ $enlace['texto'] }}</a>
+                    <li class="border-b border-linea/60 lg:border-0">
+                        <a href="{{ route($enlace['ruta']) }}" class="nav-enlace block py-3 text-base lg:inline lg:py-1 lg:text-sm" @if (request()->routeIs(...$enlace['activa'])) aria-current="page" @endif>{{ $enlace['texto'] }}</a>
                     </li>
                 @endforeach
-                <li class="pt-4 md:pt-0">
-                    <a href="{{ route('paginas.contacto') }}" class="btn btn-primario btn-pequeno w-full justify-center md:w-auto">Pedir un encargo</a>
+                <li class="pt-4 lg:pt-0">
+                    <a href="{{ route('paginas.contacto') }}" class="btn btn-primario btn-pequeno w-full justify-center lg:w-auto">Pedir un encargo</a>
                 </li>
             </ul>
         </nav>

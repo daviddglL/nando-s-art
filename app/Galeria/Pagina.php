@@ -17,7 +17,7 @@ final class Pagina
     public const CONTACTO = 'contacto';
 
     // Direcciones que ya usa la web: una página con este slug no se vería nunca
-    public const RESERVADAS = ['galeria', 'obras', 'api', 'sitemap.xml', 'robots.txt', 'frase-proxy', 'up', 'build', 'images'];
+    public const RESERVADAS = ['galeria', 'obras', 'clases', 'sorteo', 'api', 'sitemap.xml', 'robots.txt', 'frase-proxy', 'up', 'build', 'images'];
 
     public function __construct(
         public readonly string $slug,

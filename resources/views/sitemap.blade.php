@@ -2,6 +2,8 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url><loc>{{ route('landing') }}</loc></url>
     <url><loc>{{ route('galeria') }}</loc></url>
+    <url><loc>{{ route('clases') }}</loc></url>
+    <url><loc>{{ route('sorteo') }}</loc></url>
 @foreach ($paginas as $pagina)
     <url><loc>{{ $pagina->url() }}</loc></url>
 @endforeach
