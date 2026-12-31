@@ -1,6 +1,6 @@
 # Nando's Art
 
-Galería de arte de Fernando Delgado: muestra las obras por técnica y tema, cada una con su ficha, y tiene un formulario de contacto que manda un email al artista.
+Galería de arte de Fernando Delgado: muestra las obras por técnica y tema, cada una con su ficha, y tiene formularios de contacto, de inscripción a las clases y para el sorteo mensual, que mandan un email al artista.
 
 Hecha con Laravel 13, Tailwind CSS 4 y Vite. **No usa base de datos ni cuentas de usuario**: las obras y los textos están en ficheros del repo.
 
@@ -24,7 +24,8 @@ Todo está en `resources/contenido/`:
 
 - **`obras.php`**: la lista de obras (título, descripción, técnica, tema, medidas, año, precio, vendida, destacada y fotos). Salen en la galería en el mismo orden. Las destacadas (como mucho 6) salen en la portada. Al principio del fichero se explica cada campo.
 - **`paginas.php`**: las páginas de texto. Cada bloque es una página con su propia dirección (`'sobre-mi'` → `/sobre-mi`) que sale sola en el menú, el pie y el sitemap. Para añadir una basta con copiar un bloque y cambiarle el nombre. «Contacto» lleva además email, teléfono, Instagram y ubicación, y el primer párrafo de «Sobre mí» sale en la portada.
-- **`talleres.php`**: el carrusel «Talleres y clases» de la portada. Con `'hasta' => '2027-01-23'` un taller deja de salir solo cuando pasa la fecha.
+- **`talleres.php`**: el carrusel «Talleres y clases» de la portada. Con `'hasta' => '2027-01-23'` un taller deja de salir solo cuando pasa la fecha, y con `'inscripcion' => true` se puede elegir en el formulario de `/clases`.
+- **`sorteo.php`**: el sorteo mensual de `/sorteo`: qué obra se sortea cada mes y las bases. Cada sorteo se cierra solo el último día de su mes.
 
 Las fotos de las obras van en `public/obras/`, las de los talleres en `public/images/talleres/` y la de «Sobre mí» en `public/images/`.
 
@@ -45,18 +46,18 @@ Crea versiones WebP de 400, 800 y 1600 px de cada foto en `public/obras/miniatur
 | Dónde | Qué hay |
 | --- | --- |
 | `resources/contenido/` | Los datos: obras, páginas y talleres (ver arriba). |
-| `app/Galeria/` | Las clases que leen esos datos y los comprueban: `Catalogo` y `Obra` (obras), `Pagina`, `Taller`, `Menu` y `Contenido` (lee los ficheros). |
+| `app/Galeria/` | Las clases que leen esos datos y los comprueban: `Catalogo` y `Obra` (obras), `Pagina`, `Taller`, `Sorteo`, `Menu` y `Contenido` (lee los ficheros). |
 | `app/Enums/` | Las técnicas y los temas, con sus nombres y colores. |
-| `app/Http/Controllers/` | Un controlador por página: portada, galería (y su API), ficha de obra, páginas de texto, contacto, sitemap y frase del día. |
+| `app/Http/Controllers/` | Un controlador por página: portada, galería (y su API), ficha de obra, páginas de texto, contacto, clases, sorteo, sitemap y frase del día. |
 | `resources/views/` | Las plantillas Blade. `paginas/texto.blade.php` sirve para cualquier página que no tenga la suya. |
 | `resources/js/galeria/` | La galería en arquitectura MVI: intents → reducer → estado → vista, y los efectos que piden las obras a `/api/obras`. |
 | `resources/js/` | El resto del JS: menú, carrusel de talleres, visor, Gmail y frase del día. |
 
 La galería y su API usan los mismos parámetros en la URL (`?estilo=oleo&categoria=retrato&q=gato`), así que un filtro se puede compartir y la API se puede probar en el navegador. El navegador guarda la respuesta de la API cinco minutos y el sitemap una hora.
 
-## Formulario de contacto
+## Formularios: contacto, clases y sorteo
 
-Cada mensaje llega por email a `CONTACTO_EMAIL` (o, si está vacío, al email de `paginas.php`), con «Responder» apuntando a quien escribió. No se guarda nada. Se envía en el momento, sin colas: si el correo falla, la persona ve un aviso y no pierde lo que escribió.
+Cada mensaje, inscripción o participación llega por email a `CONTACTO_EMAIL` (o, si está vacío, al email de `paginas.php`), con «Responder» apuntando a quien escribió. No se guarda nada. Se envía en el momento, sin colas: si el correo falla, la persona ve un aviso y no pierde lo que escribió. Los participantes del sorteo son los correos del mes: se encuentran buscando su asunto, «Sorteo enero 2027».
 
 Para que se envíe de verdad hay que poner los datos SMTP en `.env`. Con `MAIL_MAILER=log` (lo que viene por defecto) los mensajes solo se escriben en `storage/logs/laravel.log`, que viene bien para probar en local.
 

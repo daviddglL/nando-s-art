@@ -84,6 +84,9 @@
                         @endif
                         <h3 class="mt-3 font-display text-2xl md:text-4xl leading-tight">{{ $taller->titulo }}</h3>
                         <p class="mt-4 text-sm md:text-base text-tinta-suave">{{ $taller->texto }}</p>
+                        @if ($taller->inscripcion)
+                            <p class="mt-6"><a href="{{ route('clases', ['clase' => $taller->slug()]) }}#formulario" class="btn btn-secundario">Apuntarme</a></p>
+                        @endif
                         @if ($taller->enlace)
                             <p class="mt-6"><a href="{{ $taller->enlace }}" target="_blank" rel="noopener noreferrer" class="enlace text-sm">Verlo en Instagram →</a></p>
                         @endif
@@ -105,7 +108,7 @@
                 </div>
                 <button type="button" class="btn btn-secundario size-11 p-0" data-carrusel-siguiente aria-label="Taller siguiente"><span aria-hidden="true">→</span></button>
             </div>
-            <a href="{{ route('paginas.contacto') }}" class="btn btn-primario">Reservar plaza</a>
+            <a href="{{ route('clases') }}" class="btn btn-primario">Reservar plaza</a>
         </div>
     </section>
 @endif
@@ -135,6 +138,23 @@
                 </li>
             @endforeach
         </ul>
+    </section>
+@endif
+
+{{-- Sorteo del mes (resources/contenido/sorteo.php): sin sorteo abierto no sale --}}
+@if ($sorteo)
+    <section @class(['contenedor pb-20 lg:pt-10', 'pt-20 lg:pt-20' => $destacadas->isEmpty()]) aria-labelledby="titulo-sorteo">
+        <div class="lamina grid md:grid-cols-[minmax(0,18rem)_1fr] gap-8 md:gap-12 items-center">
+            <div class="marco -rotate-2 w-full max-w-72 mx-auto">
+                <img src="{{ $sorteo->obra->imagenUrl() }}" @if ($sorteo->obra->srcset()) srcset="{{ $sorteo->obra->srcset() }}" sizes="280px" @endif alt="{{ $sorteo->obra->titulo }}" loading="lazy" class="w-full aspect-[4/5] object-cover">
+            </div>
+            <div>
+                <p class="antetitulo">Sorteo de {{ $sorteo->nombre() }}</p>
+                <h2 id="titulo-sorteo" class="titulo-seccion mt-3">Llévate «{{ $sorteo->obra->titulo }}»</h2>
+                <p class="mt-4 max-w-xl text-tinta-suave">Cada mes sorteo una de mis obras. Puedes participar hasta el {{ $sorteo->ultimoDia() }}.</p>
+                <a href="{{ route('sorteo') }}" class="btn btn-primario mt-6">Participar en el sorteo</a>
+            </div>
+        </div>
     </section>
 @endif
 

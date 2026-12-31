@@ -4,6 +4,7 @@ namespace App\Galeria;
 
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 use InvalidArgumentException;
 
 // Diapositiva del carrusel «Talleres y clases» de la portada (resources/contenido/talleres.php)
@@ -19,6 +20,7 @@ final class Taller
         public readonly ?string $etiqueta = null,
         public readonly ?string $enlace = null,
         public readonly ?CarbonImmutable $hasta = null,
+        public readonly bool $inscripcion = false,
     ) {}
 
     /**
@@ -35,7 +37,17 @@ final class Taller
     }
 
     /**
-     * @param  array<string, string|null>  $datos
+     * Los que admiten inscripción en /clases, por slug.
+     *
+     * @return Collection<string, self>
+     */
+    public static function conInscripcion(?string $fichero = null): Collection
+    {
+        return self::vigentes($fichero)->where('inscripcion', true)->keyBy(fn (self $taller) => $taller->slug());
+    }
+
+    /**
+     * @param  array<string, string|bool|null>  $datos
      */
     public static function desdeArray(array $datos): self
     {
@@ -54,7 +66,14 @@ final class Taller
             etiqueta: ($datos['etiqueta'] ?? null) ?: null,
             enlace: ($datos['enlace'] ?? null) ?: null,
             hasta: empty($datos['hasta']) ? null : CarbonImmutable::parse((string) $datos['hasta']),
+            inscripcion: (bool) ($datos['inscripcion'] ?? false),
         );
+    }
+
+    // Lo identifica en el formulario y en la dirección: /clases?clase=pintura-sobre-tela-vaquera
+    public function slug(): string
+    {
+        return Str::slug($this->titulo);
     }
 
     public function rutaImagen(): string

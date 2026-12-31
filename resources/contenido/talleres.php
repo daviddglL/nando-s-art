@@ -14,6 +14,7 @@
 | - alt: qué se ve en la foto, para quien no puede verla
 | - enlace: la publicación de Instagram (o null para que no salga el enlace)
 | - hasta: (opcional) último día del taller, como '2027-01-23': a partir del día siguiente deja de salir solo
+| - inscripcion: (opcional) true para que se pueda elegir en el formulario de /clases
 |
 */
 
@@ -26,6 +27,7 @@ return [
         'alt' => 'Espalda de una chaqueta vaquera pintada a mano con remolinos amarillos y azules como en La noche estrellada',
         'enlace' => 'https://www.instagram.com/p/DhDNZieDmnp/',
         'hasta' => '2027-01-23',
+        'inscripcion' => true,
     ],
     [
         'etiqueta' => 'Navidad',
@@ -42,6 +44,7 @@ return [
         'imagen' => 'clases.webp',
         'alt' => 'Terraza del estudio al atardecer, con la puerta del estudio abierta y las luces encendidas',
         'enlace' => 'https://www.instagram.com/p/DgcGx-VES5D/',
+        'inscripcion' => true,
     ],
     [
         'etiqueta' => 'Iniciación',

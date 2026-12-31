@@ -30,10 +30,10 @@ class AppServiceProvider extends ServiceProvider
             'contacto' => Pagina::leer(Pagina::CONTACTO),
         ]));
 
-        // Contacto: 3 mensajes por minuto y 10 por hora desde la misma IP
+        // Formularios (contacto, sorteo y clases): 3 envíos por minuto y 10 por hora desde la misma IP, cada uno por su lado
         RateLimiter::for('contacto', fn (Request $request) => [
-            Limit::perMinute(3)->by($request->ip()),
-            Limit::perHour(10)->by($request->ip()),
+            Limit::perMinute(3)->by($request->path().$request->ip()),
+            Limit::perHour(10)->by($request->path().$request->ip()),
         ]);
 
         // API: 60 peticiones por minuto por IP
