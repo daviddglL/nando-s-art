@@ -7,10 +7,12 @@
 @endif
 
 @section('content')
-<article class="contenedor py-12 lg:py-20">
+<article class="contenedor py-16 md:py-24">
     <div @class(['grid grid-cols-1 gap-12 lg:gap-20 items-start', 'md:grid-cols-[1.5fr_1fr]' => $pagina->fotoUrl()])>
         @if ($pagina->fotoUrl())
-            <img src="{{ $pagina->fotoUrl() }}" alt="" class="md:order-last w-full max-w-md rounded-3xl sm:rounded-[2rem] object-cover">
+            <div class="md:order-last marco max-w-md">
+                <img src="{{ $pagina->fotoUrl() }}" alt="" class="w-full object-cover">
+            </div>
         @endif
 
         <div>
